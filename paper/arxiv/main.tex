@@ -1,0 +1,371 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{group-separator={,}, group-minimum-digits=4}
+
+\begin{document}
+
+\title{What It Costs to Remember: The Energy of Cached Context in LLM Agents}
+
+\author{Mekhala Hithyshini Sreenivasa}
+\affiliation{%
+  \institution{Independent researcher}
+  \country{USA}}
+\thanks{The author is employed by Amazon. This is independent work, carried out by the author with the author's own
+  resources, and it does not necessarily represent the views of Amazon.}
+
+\begin{abstract}
+An AI coding agent works in steps: each step sends the model the agent's whole history so far and asks for
+the next action. That history is long and mostly unchanged from one step to the next, so serving systems
+keep it in a cache instead of reading it again. Published estimates of agents' energy use assume that reusing
+cached history costs 10\% of reading it fresh, a ratio taken from API prices. The direct energy measurements
+that we found stop at histories of 8k tokens, while a typical agent step carries about 126k, so to our
+knowledge the assumption has not been tested at the lengths agents use.
+
+We measured the energy of cached history on 2$\times$ NVIDIA H100 GPUs serving the Qwen3-30B-A3B model with
+vLLM, using calls shaped like real agent steps and cached histories of 16k to 240k tokens. In our setup, reading
+the cached history cost only 0--3\% of reading it fresh. Writing the reply cost more as the history grew,
+however, because each new token is computed against the whole history. Counting both, each 1,000 tokens of
+cached history added a nearly constant 6\,J to every call. As a share of a fresh read, this cost fell as the
+history grew, and it matched the 10\% assumption only near 128k tokens, close to the history of a typical agent
+step. Sharing the GPUs among several sessions and storing the cache in 8-bit floating point (FP8) each lowered
+the cost. We conclude that footprint models should charge cached history per token, mostly to output, rather
+than as a fixed share of input.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_step.pdf}
+  \caption{One step of a coding agent, drawn to scale from the median token counts in published
+  traces~\cite{zhu2026tracelab}: 126k tokens of history already in the cache, about 860 tokens of new input and a
+  reply of about 250 tokens. The lower bar enlarges the last 2,000 tokens. Each count is a median over steps, so
+  the bar shows a typical step, not one recorded step. Almost all of a step is history that the model has read before.}
+  \label{fig:step}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_factor.pdf}
+  \caption{The energy that cached history adds to a call, as a share of reading the same history fresh (the
+  cache-read factor $f(C)$ defined in Section~\ref{sec:method}, calculated from measured energy), against the 10\%
+  assumed in footprint estimates. Reading the cached history costs 0--3\% (``reading only''). The whole call
+  costs 44\% at 16k tokens and 6\% at 240k, and crosses 10\% near 128k, close to the median agent step (dotted line).}
+  \label{fig:factor}
+\end{figure}
+
+An AI coding agent completes a task in a \emph{session} made of many \emph{steps}. In each step the agent sends
+a large language model (LLM) its full history so far (instructions, files it has read, tool output and its own
+earlier replies), and the model replies with the next action. The history grows by a little each step, so most
+of it repeats. Traces of 4,300 sessions of two commercial coding agents show a median of about 126k tokens of
+repeated history per step (90th percentile 467k), to which a step adds about 860 new tokens; replies have a
+median of about 250 tokens~\cite{zhu2026tracelab} (Figure~\ref{fig:step}). A token is the unit of text a model
+reads or writes, roughly three quarters of a word.
+
+Serving systems avoid re-reading the repeated history with \emph{prefix caching}. While reading a prompt, the
+model computes intermediate values for every token, called the key--value (KV) state; a prefix cache keeps this
+state in GPU memory and reuses it when the next request starts with the same text~\cite{kwon2023vllm}. In the
+traces above, about 96\% of input tokens were served this way~\cite{zhu2026tracelab}.
+
+Estimates of agents' energy use therefore depend on what a cached token costs. Hausfather's widely read estimate,
+based on his own Claude Code logs, assumes that a cached token costs 10\% of the energy of a freshly read input
+token, with 1\% and 25\% as bounds~\cite{hausfather2026agentic}. The 10\% comes from the ratio of cache-read to
+input prices in commercial APIs, not from a measurement. Prices are a commercial choice: open-model providers
+charge 20--50\% of the input price for cache hits~\cite{fu2026cacheeng}. Direct energy measurements of cache hits,
+meanwhile, stop at histories of 4k~\cite{ma2026irminsul} and 8k~\cite{shewale2026prefixbench} tokens, far below
+the 126k of a typical agent step. Two recent energy models charge cached history to the writing of the reply, when
+the model re-reads the cached KV state for every new token~\cite{cavagna2026simple,vartziotis2026rereading}, but
+neither measured that cost at long history: one fitted its coefficients to prompts of at most 4k tokens, and the other
+states that it has not been validated on long cached contexts. To our knowledge, the 10\% assumption has therefore
+not been tested against measurement at the lengths agents use.
+
+\paragraph{This work.} We measured the energy of agent-shaped calls with cached histories of 16k to 240k tokens on
+datacenter GPUs. This paper makes three contributions:
+\begin{enumerate}
+  \item \emph{A measurement at agent lengths.} A controlled measurement, on 2$\times$ H100 GPUs, of the energy of
+        calls that reuse 16k to 240k tokens of cached history, split into reading the prompt and writing the reply.
+  \item \emph{A test of the 10\% assumption.} A direct comparison of that assumption with measured energy at each
+        history length, and a cost per cached token that can replace it in footprint models.
+  \item \emph{Two ways to lower the cost.} Measurements of two choices a provider can make at long history: serving
+        several sessions on the same GPUs at once, and storing the cache in a smaller number format.
+\end{enumerate}
+
+\paragraph{Summary of findings.} In our setup, reading a cached history cost 0--3\% of reading it fresh. The whole
+call still cost more as the history grew, because the reply is written against that history: each 1,000 cached
+tokens added about 6\,J to every call, most of it while writing the reply. As a share of a fresh read, this is 44\%
+at 16k tokens, 10\% at 128k and 6\% at 240k, so the 10\% assumption matched our measurements only near the history
+of a typical agent step (Figure~\ref{fig:factor}). Over one cached session that grew to 261k tokens, writing
+replies used about 80\% of the GPU energy. Sharing the GPUs saved 45\% per call with sixteen sessions at 64k tokens
+and 20\% with four sessions at 240k, and storing the cache in 8-bit floating point (FP8) saved 17--20\% at 64k--240k.
+A repeat of the main run on a second machine of the same type matched within 1--3\%.
+
+\section{Background and Related Work}
+\label{sec:background}
+
+An LLM call has two phases. In \emph{prefill}, the model reads the whole prompt at once; in \emph{decode}, it
+writes the reply one token at a time. Each decoded token is computed against the KV state of every token before it,
+so a longer history makes every reply token more expensive even when the history itself is cached. A call whose
+history is not in the cache is a \emph{miss}; one that reuses it is a \emph{hit}.
+
+Prior measurements cover hits only at short history. Irminsul measured prefill energy at 4k tokens and found that an
+exact prefix hit saved 86\% for a model with grouped-query attention and almost nothing for hybrid models that mix
+attention with state-space layers~\cite{ma2026irminsul}. PrefixBench-H100 reported 20--24\% lower energy per request
+with an 8k shared prefix on one H100~\cite{shewale2026prefixbench}.
+
+The closest work at long history is Librarian, which fitted per-token energy coefficients for uncached input, cached
+input and output to traces of coding agents on A100 and B200 GPUs, with inputs above 96k tokens~\cite{cho2026librarian}.
+Its coefficients put a cached token at about 4.5--8\% of an uncached one; this ratio is our arithmetic on their published
+numbers. Their model is linear in token counts, so it assumes that an output token costs the same at any history length.
+Krupp et al.\ measured that it does not: on H100 and H200 GPUs, with histories up to 200k tokens, decode energy per
+output token grew linearly with history~\cite{krupp2026realcost}. They switched prefix caching off, so their results
+say nothing about cached history. Other studies of energy versus prompt length stay mostly below 16k
+tokens~\cite{ma2026powercapping,vellaisamy2026tokenenergy,niu2025tokenpowerbench,caravaca2025prompts}, and an energy
+model for agents leaves cache reuse to future work~\cite{fortuna2026agentslive}.
+
+These two lines of work lead to different expectations for cached history. If a cached token costs a fixed share of a
+fresh one, as footprint estimates assume~\cite{hausfather2026agentic}, then cached history adds 10\% of a fresh read at
+every length. If instead the cost comes mainly from decode, as the measurements of Krupp et al.\ suggest for uncached
+history~\cite{krupp2026realcost}, then each cached token adds a roughly fixed amount of energy to a call, and that amount
+need not be a fixed share of a fresh read.
+
+Three recent studies support the second expectation, but only one of them measures energy. Cavagna
+et al.\ fitted an energy law to measurements on H100 GPUs with prompts of up to 4k tokens. Applying it to the statistics
+of agent traces, they estimated that caching removes 93\% of the prefill energy, yet a cached agent call still costs
+4.8 times as much as a non-agent one, because the whole history is re-read at every decode step~\cite{cavagna2026simple}.
+Vartziotis et al.\ built an estimator that charges cached tokens only for these re-reads; on ten weeks of one
+engineer's Claude Code traces it gave 25 times the energy of an estimator based on output tokens, and the authors note
+that it has not been validated on long cached contexts~\cite{vartziotis2026rereading}. Wu et al.\ measured the energy of
+every call in locally served multi-agent systems, mainly with a 9B model, and fitted a model with a separate term for
+re-reading the KV state; unlike the other costs, that term did not shrink as the batch grew~\cite{wu2026prefilldecode}.
+None of the three compares the cost of cached history with the 10\% assumption, and no study we found measures that cost
+at the history lengths agents use. Section~\ref{sec:results} tests which of the two expectations our measurements follow.
+
+\section{Method}
+\label{sec:method}
+
+\paragraph{Hardware and model.} We rented two NVIDIA H100 SXM 80GB GPUs and served Qwen3-30B-A3B-Instruct-2507 with
+vLLM~0.32~\cite{kwon2023vllm}, with prefix caching on and the KV state stored in 16-bit format (bf16). We chose this
+model for three reasons: it supports histories up to 262k tokens, longer than the 126k median agent step; it is a
+mixture-of-experts model (about 3B of its 30B parameters are used per token), a design common in current deployed
+models~\cite{qwen3}; and it is the model used in the ML.ENERGY benchmark runs~\cite{chung2025mlenergy}, which lets
+others compare. We split the model across both GPUs (tensor parallelism) because one GPU cannot hold the 61\,GB of
+weights together with the KV state of a 240k-token history.
+
+\paragraph{Energy.} We read each GPU's cumulative energy counter through NVIDIA's management library (NVML), which
+updates every \SI{0.1}{\second}, and summed both GPUs. We subtracted the idle power measured at the start of each run
+(``active'' energy), because the question is what a call adds. All figures are GPU energy only: they exclude the CPU,
+memory, network and building.
+
+\paragraph{Calls.} We shaped calls on the agent traces above~\cite{zhu2026tracelab}. Each \emph{hit} adds about 1.3k
+new tokens to the cached history (1k tokens of tool output plus the previous 256-token reply) and writes a reply of
+exactly 256 tokens. We fixed the reply length, rather than letting the model stop, so that every condition does the
+same decode work, and chose 256 because it is close to the trace median. Prompts are synthetic text with the same token
+counts as the traces, because energy depends on the number of tokens, not their content, and synthetic text lets the
+cached and uncached conditions see identical prompts.
+
+\begin{table}[t]
+  \caption{The four tests. Every call writes a reply of exactly 256 tokens. $C$ is the number of history tokens already
+  in the cache, and $N$ the number of sessions served at once.}
+  \label{tab:tests}
+  \small
+  \begin{tabular}{@{}p{0.19\columnwidth}>{\raggedright\arraybackslash}p{0.57\columnwidth}r@{}}
+    \toprule
+    Test & What varies & Repeats \\
+    \midrule
+    Cached call  & $C$ = 0, 4k, 16k, 32k, 64k, 128k, 192k, 240k tokens; one miss, then 8 hits & 3 \\
+    Fresh prompt & prompts of 1k, 4k, 16k, 32k, 64k, 128k, 192k, 254k tokens; no cache & 3 \\
+    Session      & one growing session: with and without the cache to 65k tokens (one GPU), with the cache to 261k & 1 \\
+    Sharing      & $N$ = 4, 8, 16; $C$ = 0, 16k, 64k, 128k, 192k, 240k tokens & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Tests.} We ran four tests built from these calls (Table~\ref{tab:tests}). The main one is the
+\emph{cached-call} test. At each history size $C$ it sends one \emph{miss}, which reads $C$ tokens fresh, followed by 8
+hits on top of it. A miss starts with a unique tag, so that no earlier cache can be reused. We measured the 8 hits as one continuous
+energy window, because a single hit can take less time than one counter update, and report energy per hit as the
+window's energy divided by 8. We report medians over the repeats. The \emph{fresh-prompt} test reads prompts with no
+cache, to measure reading and writing costs by length. The \emph{session} test runs one agent session, a 16k-token
+system block followed by steps of 1k tokens of tool output and a 256-token reply, with and without cache reuse, to
+measure a whole session rather than single calls. The \emph{sharing} test serves several sessions at once, as a
+provider would, and divides each window's energy by its number of calls.
+
+\paragraph{Cache-read factor.} To compare with the 10\% assumption, we define the cache-read factor
+\[
+  f(C) = \frac{E_\text{hit}(C) - E_\text{hit}(0)}{E_\text{prefill}(C)},
+\]
+where $E_\text{hit}(C)$ is the measured energy of a hit with $C$ cached tokens and $E_\text{prefill}(C)$ is the measured
+energy of reading those $C$ tokens fresh. The numerator is the extra energy that the cached history adds to a call;
+$f$ expresses it as a share of reading that history fresh, which is how the 10\% assumption is stated. We also report
+$f$ using the hit's prefill energy alone.
+
+\paragraph{Checks.} The server reported a cached-token count for every call, and it matched the count implied by our
+design on all 377 calls. All 368 hits started much sooner than a fresh read of the same length would, which confirms
+they used the cache. The GPUs never throttled: the clock stayed at 1980\,MHz and temperatures at 35--61\,\textdegree C.
+Repeated hit windows differed by 4--8\%.
+
+\section{Results}
+\label{sec:results}
+
+The results answer three questions, in the order of our contributions: what a call with cached history costs, and how
+that cost splits between reading and writing (Section~\ref{sec:cost}); whether 10\% of a fresh read describes that cost
+(Section~\ref{sec:ten}); and how much sharing the GPUs and a smaller number format lower it (Section~\ref{sec:lower}).
+Section~\ref{sec:repeat} then repeats the main run on a second machine.
+
+\subsection{What does a cached call cost?}
+\label{sec:cost}
+
+\begin{table}[t]
+  \caption{Measured energy per call (active, J) and the calculated cache-read factor $f(C)$, 2$\times$ H100,
+  bf16 KV cache, medians of three repeats. ``Fresh read'' is the prefill of a miss.}
+  \label{tab:append}
+  \small
+  \begin{tabular}{@{}rrrrrr@{}}
+    \toprule
+    $C$ & fresh read & miss call & hit call & $f(C)$ & $f$, prefill only \\
+    \midrule
+    16k  & 246    & 699    & 506   & 0.44 & 0.00 \\
+    32k  & 787    & 1,284  & 604   & 0.26 & 0.03 \\
+    64k  & 2,398  & 3,034  & 815   & 0.17 & 0.03 \\
+    128k & 8,099  & 9,015  & 1,173 & 0.10 & 0.02 \\
+    192k & 17,075 & 18,269 & 1,564 & 0.07 & 0.02 \\
+    240k & 26,023 & 27,486 & 1,879 & 0.06 & 0.01 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The cache removes most of a call's energy.} In our setup, a call with 128k tokens of history used 1,173\,J
+with the cache and 9,015\,J without it, 87\% less; at 240k tokens the saving was 93\% (Table~\ref{tab:append}). Over a
+whole session, measured on a single GPU up to 65k tokens, reusing the cache cut GPU energy by 63\% (21.5 against
+58.4\,kJ).
+
+\paragraph{Reading cached history is nearly free, but writing over it is not.} The prefill of a hit cost only 0--3\% of
+a fresh read of the same history (last column of Table~\ref{tab:append}). The whole hit, however, still cost more as
+the history grew, from 506\,J at 16k to 1,879\,J at 240k. The difference is in decode. In our fresh-prompt sweep, the
+energy of writing one token rose from 2.5\,J with 16k tokens of history to 7.6\,J with 254k (raw energy, including
+idle), in line with Krupp et al.~\cite{krupp2026realcost}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_split.pdf}
+  \caption{Extra energy per call per 1,000 cached tokens, calculated as $(E_\text{hit}(C) - E_\text{hit}(0))/C$ from
+  measured hits and split by phase. It stays near 6\,J from 16k to 240k tokens, and most of it is spent writing the reply.}
+  \label{fig:split}
+\end{figure}
+
+\paragraph{Cached history costs about 6\,J per 1,000 tokens per call.} Dividing the extra energy of a hit by the size of
+its history gives a cost per cached token. In our setup it stayed between 5.9 and 6.5\,J per 1,000 tokens across 16k to
+240k tokens (Figure~\ref{fig:split}). About 1.5\,J of it was prefill, and the remaining 4.5\,J came from writing the
+256-token reply. Divided by the reply length, that is about \SI{18}{\milli\joule} per output token for every 1,000 tokens of
+history; this figure is calculated, and it assumes the decode cost scales with reply length, which we have not yet tested.
+A roughly fixed energy per cached token on every call is the second expectation of Section~\ref{sec:background}.
+
+\paragraph{Writing replies dominates a long cached session.} One cached session that grew to 261k tokens over 188 steps used
+227\,kJ (63\,Wh) of active GPU energy, measured as one continuous window. Summed over its calls, decode accounted for about
+80\% of it.
+
+\subsection{Does the 10\% assumption describe that cost?}
+\label{sec:ten}
+
+\paragraph{The 10\% assumption holds only near 128k tokens.} The cache-read factor fell from 0.44 at 16k tokens to 0.10 at
+128k and 0.06 at 240k (Figure~\ref{fig:factor}), so cached history did not cost a fixed share of a fresh read, which was
+the first expectation of Section~\ref{sec:background}. This fall follows from the two costs growing at different rates, so
+it is partly arithmetic: the cost of carrying a cached history grows in proportion to its length, while the cost of reading
+it fresh grows faster, because each new token is read against all the earlier ones. A fit to 217 measured prefills puts the
+energy of reading one more token at 10\,mJ at the start of a prompt, 26\,mJ at position 16k, 73\,mJ at 64k and 136\,mJ at
+128k. The result still matters because footprint estimates are written as this ratio. Measured this way, 10\% is close
+to right for the median agent step at 126k tokens, too low for shorter histories and too high for longer ones.
+
+\subsection{How much can a provider lower the cost?}
+\label{sec:lower}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_sharing.pdf}
+  \caption{Energy saved per cached call when $N$ sessions share the GPUs, relative to one session at the same history, with
+  an FP8 KV cache (measured). Each line ends where $N$ sessions no longer fit in GPU memory. The saving shrinks as the
+  history grows: four sessions still save 20\% at 240k tokens.}
+  \label{fig:sharing}
+\end{figure}
+
+\paragraph{Sharing the GPUs saves less as history grows.} A provider serves many sessions on the same GPUs at once, which
+spreads the fixed cost of each step across them. We measured this in a follow-up run a week later, on a second pod of the
+same type, with vLLM~0.33 and the KV cache stored in FP8 so that more sessions fit (about 1.79M tokens of room, against
+896k in bf16). The saving per cached call shrank as the history grew (Figure~\ref{fig:sharing}). Sixteen sessions saved
+72\% at the shortest history and 45\% at 64k, and did not fit beyond that; four sessions saved 46\% at the shortest history
+and still 20\% at 240k. Every hit in every configuration was served from the cache, so sessions did not push each other's
+history out. A likely reason the saving shrinks, which we did not test directly, is that sharing spreads only the costs that sessions have in common, such as reading the
+model's weights, while each session still re-reads its own history at every step. This agrees with Wu et al., who found
+that the energy of re-reading the KV state did not fall as the batch grew~\cite{wu2026prefilldecode}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/fig_fp8.pdf}
+  \caption{Energy per cached call with the KV cache stored in FP8 or bf16, one session, same pod and vLLM version (measured).
+  FP8 lowers the energy of a cached call by 17--20\% from 64k tokens up.}
+  \label{fig:fp8}
+\end{figure}
+
+\paragraph{Storing the cache in FP8 lowers the cost per cached token.} To separate the effect of FP8 from the change of
+pod and vLLM version, we ran a bf16 baseline on the same pod. Against it, FP8 cut the energy of a cached call by 8\% at 16k
+tokens and by 17--20\% at 64k--240k (Figure~\ref{fig:fp8}), lowering the cost of cached history from about 6 to about
+4.4\,J per 1,000 tokens per call. We measured energy only; we did not test whether FP8 changes the model's answers.
+
+\subsection{Does the main result repeat?}
+\label{sec:repeat}
+
+\paragraph{The results reproduce.} The same-pod bf16 baseline also repeats the main run on different hardware of the same type
+and a newer vLLM. It matched within 1--3\%: a cached call at 128k used 1,143\,J against 1,173\,J, and the cache-read factor
+was 0.093 against 0.096.
+
+\section{Implications}
+
+For footprint estimates, our measurements suggest modelling the energy of an agent step as
+\[
+  E_\text{step} \approx E_0 + e_\text{new}\, n_\text{new} + k \cdot C,
+\]
+where $n_\text{new}$ is the number of new input tokens, $C$ the cached history, and $k$ the cost per cached token: about
+6\,J per 1,000 tokens in our setup with 256-token replies, and 4.4 with an FP8 cache. Because most of $k$ is spent writing,
+it should be scaled by the number of output tokens rather than charged to input. Estimates that charge cached tokens a fixed
+share of fresh input, as current ones do~\cite{hausfather2026agentic}, put this cost in the wrong place, and their error
+changes sign with history length.
+
+Water use follows energy. We did not measure it, but with the conversion factors of Li et al.~\cite{li2023thirsty} at US
+averages (4.2\,L per kWh, counting both cooling water and the water used to generate the electricity), a cached call with
+128k tokens of history corresponds to an estimated 1.4\,mL of water against 10.6\,mL without the cache, and the 261k-token
+session to about 270\,mL. About 85\% of this estimate is water used by power plants rather than by the data centre.
+
+\section{Limitations}
+
+Our measurements cover one model, one GPU type and one serving system. Models with other attention designs may behave
+differently; Irminsul found almost no caching saving for hybrid models~\cite{ma2026irminsul}. Replies were fixed at 256 tokens,
+so $k$ needs to be measured at other reply lengths before it is used for them. We report GPU energy only. Prompts are synthetic,
+with token counts matched to real traces. Apart from the sharing test, we sent one request at a time; real services batch more
+heavily, so our per-call figures are upper bounds. Each agent session ran once. The prefill-only figures for hits come from calls
+of 0.1--0.9\,s, measured with a counter that updates every 0.1\,s, and are the least precise numbers in this paper.
+
+\section{Conclusion}
+
+Prefix caching removes most of the energy of an agent's long history, but not all of it, and the part that remains is not where
+footprint estimates put it. On our H100 setup, reading a cached history cost 0--3\% of reading it fresh, yet the history still
+added about 6\,J per 1,000 tokens to every call, most of it spent writing the reply. The 10\% rule of thumb matched our
+measurements only near 128k tokens, close to the history of a typical agent step today. Our scripts and measurements are
+available at \url{https://github.com/MEKHALA/cached-context-energy}.
+
+\begin{acks}
+The author used an AI assistant (Claude) to help write the experiment and analysis code and to draft this manuscript, and checked
+all results. GPU time was rented from RunPod with the author's own funds.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

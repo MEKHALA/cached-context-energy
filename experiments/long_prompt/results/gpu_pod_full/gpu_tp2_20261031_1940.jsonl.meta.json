@@ -1,0 +1,82 @@
+{
+  "args": {
+    "url": "http://127.0.0.1:8000",
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "served_model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "power": "nvml",
+    "mode": [
+      "sweep",
+      "append",
+      "conc",
+      "agent"
+    ],
+    "max_model_len": 262144,
+    "lengths": [
+      1024,
+      4096,
+      16384,
+      32768,
+      65536,
+      131072,
+      196608,
+      253952
+    ],
+    "repeats": 3,
+    "max_tokens": 256,
+    "ignore_eos": true,
+    "positions": [
+      0,
+      4096,
+      16384,
+      32768,
+      65536,
+      131072,
+      196608,
+      245760
+    ],
+    "append_k": 8,
+    "append_tokens": 1024,
+    "concurrency": [
+      4,
+      16
+    ],
+    "conc_positions": [
+      0,
+      16384,
+      65536,
+      131072
+    ],
+    "conc_repeats": 2,
+    "kv_capacity": 896048,
+    "agent_start": 16384,
+    "agent_step": 1024,
+    "agent_reply": 256,
+    "agent_max": null,
+    "agent_repeats": 1,
+    "agent_conditions": [
+      "cached",
+      "bust"
+    ],
+    "bust_max": 65536,
+    "idle_seconds": 30.0,
+    "gap": 1.0,
+    "settle": 0.3,
+    "timeout": 900,
+    "seed": 0,
+    "out": "results/gpu_tp2_20261031_1940.jsonl"
+  },
+  "idle_W": {
+    "gpu0": 124.87463333408037,
+    "gpu1": 123.45663333336512
+  },
+  "host": "8e83197eb7b3",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "started": "2026-10-31T19:46:44",
+  "device": {
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "power_limit_W": 700.0,
+    "n_gpus_measured": 2
+  },
+  "energy_counter_update_s": 0.09998345375061035
+}

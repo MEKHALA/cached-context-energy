@@ -1,0 +1,56 @@
+{
+  "args": {
+    "url": "http://127.0.0.1:8080",
+    "model": "mlx-community/Qwen3-1.7B-4bit",
+    "served_model": "mlx-community/Qwen3-1.7B-4bit",
+    "power": "mac",
+    "mode": [
+      "sweep",
+      "append",
+      "agent"
+    ],
+    "max_model_len": 20000,
+    "lengths": [
+      1024,
+      4096,
+      8192,
+      16384
+    ],
+    "repeats": 2,
+    "max_tokens": 64,
+    "ignore_eos": false,
+    "positions": [
+      0,
+      2048,
+      4096,
+      8192
+    ],
+    "append_k": 4,
+    "append_tokens": 1024,
+    "agent_start": 2048,
+    "agent_step": 1024,
+    "agent_reply": 128,
+    "agent_max": 16384,
+    "agent_repeats": 1,
+    "agent_conditions": [
+      "cached",
+      "bust"
+    ],
+    "bust_max": 65536,
+    "idle_seconds": 15.0,
+    "gap": 1.0,
+    "settle": 0.3,
+    "timeout": 900,
+    "seed": 0,
+    "out": "results/mac_20261020_2213.jsonl"
+  },
+  "idle_W": {
+    "cpu": 0.18906183686749778,
+    "gpu": 0.04047486944375507,
+    "ane": 0.0
+  },
+  "host": "macbook-air",
+  "platform": "macOS-26.7.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "started": "2026-10-20T22:14:20"
+}

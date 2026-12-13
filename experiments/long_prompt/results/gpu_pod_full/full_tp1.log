@@ -1,0 +1,1068 @@
+Run: gpu  model Qwen/Qwen3-30B-A3B-Instruct-2507  GPUs 1  context limit 70000  repeats 3
+== 1. GPU power check (expect real watts and a ~700 W limit on H100 SXM)
+name, power.draw [W], power.limit [W], memory.total [MiB]
+NVIDIA H100 80GB HBM3, 71.38 W, 700.00 W, 81559 MiB
+NVIDIA H100 80GB HBM3, 69.81 W, 700.00 W, 81559 MiB
+== 2. Python environment
+Using CPython 3.12.3 interpreter at: /usr/local/bin/python
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 206 packages in 4.50s
+Downloading nvidia-curand (56.8MiB)
+Downloading pillow (6.8MiB)
+Downloading uvloop (4.3MiB)
+Downloading hf-xet (4.1MiB)
+Downloading nvidia-cuda-cccl (3.7MiB)
+Downloading tokenizers (3.2MiB)
+Downloading oss-harmony (3.4MiB)
+Downloading cuda-core (6.3MiB)
+Downloading nvidia-cutlass-dsl-libs-cu13 (87.7MiB)
+Downloading torchvision (7.3MiB)
+Downloading nvidia-nccl-cu13 (196.4MiB)
+Downloading triton (188.6MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-cuda-nvrtc (86.0MiB)
+Downloading tilelang (48.2MiB)
+Downloading torchcodec (9.5MiB)
+Downloading nccl4py (3.5MiB)
+Downloading nvidia-cudnn-frontend (11.1MiB)
+Downloading nvidia-nvjitlink (40.5MiB)
+Downloading nvidia-cublas (403.5MiB)
+Downloading cryptography (4.5MiB)
+Downloading vllm (311.4MiB)
+Downloading matplotlib (9.4MiB)
+Downloading pycountry (7.7MiB)
+Downloading fonttools (5.2MiB)
+Downloading tokenspeed-triton (90.5MiB)
+Downloading instanttensor (6.2MiB)
+Downloading nvidia-nvshmem-cu13 (57.6MiB)
+Downloading nvidia-cutlass-dsl-libs-cu12 (87.5MiB)
+Downloading nvidia-cufft (204.2MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading numba (3.6MiB)
+Downloading mistral-common (6.3MiB)
+Downloading nvidia-cuda-nvcc (45.5MiB)
+Downloading llvmlite (53.7MiB)
+Downloading numpy (15.8MiB)
+Downloading nvidia-cusolver (191.6MiB)
+Downloading z3-solver (27.9MiB)
+Downloading nvidia-nvvm (69.2MiB)
+Downloading nvidia-cusparse (139.2MiB)
+Downloading nvidia-cuda-cupti (10.2MiB)
+Downloading opencv-python-headless (58.4MiB)
+Downloading pynvvideocodec (41.2MiB)
+Downloading nvidia-cudnn-cu13 (349.2MiB)
+Downloading grpcio (7.0MiB)
+Downloading cuda-bindings (6.8MiB)
+Downloading transformers (12.0MiB)
+Downloading torch (502.2MiB)
+Downloading nccl-extensions (21.5MiB)
+Downloading flashinfer-python (32.1MiB)
+ Downloaded tokenizers
+Downloading llguidance (2.9MiB)
+ Downloaded oss-harmony
+Downloading nvidia-cutlass-dsl-libs-base (2.9MiB)
+ Downloaded nccl4py
+Downloading fastsafetensors (2.6MiB)
+ Downloaded hf-xet
+Downloading apache-tvm-ffi (2.6MiB)
+ Downloaded numba
+Downloading openai (2.3MiB)
+ Downloaded uvloop
+Downloading outlines-core (2.2MiB)
+ Downloaded cryptography
+Downloading nvidia-cuda-runtime (2.1MiB)
+ Downloaded fonttools
+Downloading pydantic-core (2.1MiB)
+ Downloaded fastsafetensors
+ Downloaded mistral-common
+Downloading anthropic (2.1MiB)
+Downloading networkx (2.0MiB)
+ Downloaded instanttensor
+ Downloaded llguidance
+ Downloaded cuda-core
+Downloading aiohttp (1.8MiB)
+Downloading torchaudio (1.7MiB)
+Downloading nvidia-cutlass-dsl-libs-core (1.6MiB)
+ Downloaded nvidia-cutlass-dsl-libs-base
+Downloading kiwisolver (1.4MiB)
+ Downloaded sympy
+Downloading sentencepiece (1.3MiB)
+ Downloaded outlines-core
+Downloading xgrammar (1.3MiB)
+ Downloaded apache-tvm-ffi
+Downloading pygments (1.2MiB)
+ Downloaded nvidia-cuda-runtime
+ Downloaded pillow
+Downloading tiktoken (1.1MiB)
+Downloading nvidia-cufile (1.2MiB)
+ Downloaded cuda-bindings
+Downloading setuptools (1.0MiB)
+ Downloaded grpcio
+ Downloaded pydantic-core
+ Downloaded torchvision
+ Downloaded pycountry
+ Downloaded kiwisolver
+ Downloaded nvidia-cutlass-dsl-libs-core
+ Downloaded xgrammar
+ Downloaded nvidia-cuda-cccl
+ Downloaded torchaudio
+ Downloaded pygments
+ Downloaded sentencepiece
+ Downloaded setuptools
+ Downloaded tiktoken
+ Downloaded networkx
+ Downloaded nvidia-cufile
+ Downloaded aiohttp
+ Downloaded openai
+ Downloaded matplotlib
+ Downloaded torchcodec
+ Downloaded nvidia-cuda-cupti
+ Downloaded nvidia-cudnn-frontend
+ Downloaded anthropic
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded nccl-extensions
+ Downloaded z3-solver
+ Downloaded nvidia-nvjitlink
+ Downloaded pynvvideocodec
+ Downloaded nvidia-cuda-nvcc
+ Downloaded flashinfer-python
+ Downloaded llvmlite
+ Downloaded nvidia-curand
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded opencv-python-headless
+ Downloaded tilelang
+ Downloaded nvidia-nvvm
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-cutlass-dsl-libs-cu13
+ Downloaded nvidia-cutlass-dsl-libs-cu12
+ Downloaded tokenspeed-triton
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-cusolver
+ Downloaded triton
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cufft
+ Downloaded nvidia-cudnn-cu13
+ Downloaded nvidia-cublas
+ Downloaded torch
+ Downloaded vllm
+Prepared 206 packages in 2m 59s
+Installed 206 packages in 6m 31s
+ + agent-detector==2.0.0
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + anthropic==2.3.0
+ + anyio==4.15.1
+ + apache-tvm-ffi==0.1.11
+ + astor==0.8.1
+ + attrs==26.1.0
+ + blake3==1.0.11
+ + cachetools==7.2.7
+ + cbor2==6.1.5
+ + certifi==2026.10.23
+ + cffi==2.1.1
+ + charset-normalizer==3.5.2
+ + click==8.5.0
+ + cloudpickle==3.1.2
+ + compressed-tensors==0.17.0
+ + contourpy==1.4.0
+ + cryptography==50.0.2
+ + cuda-bindings==13.4.4
+ + cuda-core==1.2.2
+ + cuda-pathfinder==1.8.5
+ + cuda-python==13.4.4
+ + cuda-tile==1.7.0
+ + cuda-toolkit==13.0.3.0
+ + cycler==0.12.1
+ + depyf==0.20.0
+ + detect-installer==0.2.1
+ + dill==0.4.1
+ + dnspython==2.9.1
+ + docstring-parser==0.18.0
+ + einops==0.8.2
+ + email-validator==2.3.0
+ + fastapi==0.136.3
+ + fastapi-cli==0.0.32
+ + fastapi-cloud-cli==0.26.0
+ + fastar==0.12.0
+ + fastsafetensors==0.5.0
+ + filelock==4.2.6
+ + flashinfer-python==0.7.0.post1
+ + fonttools==4.68.0
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + googleapis-common-protos==1.76.0
+ + grpcio==1.85.1
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore==1.0.9
+ + httpcore2==2.16.0
+ + httptools==0.9.0
+ + httpx==0.28.1
+ + httpx2==2.16.0
+ + huggingface-hub==2.4.0
+ + humming-kernels==0.1.17
+ + idna==3.20
+ + ijson==3.6.0
+ + instanttensor==0.2.2
+ + interegular==0.3.3
+ + jinja2==3.1.6
+ + jiter==0.18.0
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kiwisolver==1.5.1
+ + lark==1.2.2
+ + llguidance==1.7.6
+ + llvmlite==0.47.0
+ + lm-format-enforcer==0.11.3
+ + loguru==0.7.3
+ + markdown-it-py==4.2.0
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + mdurl==0.1.2
+ + mistral-common==1.13.0
+ + ml-dtypes==0.6.0
+ + model-hosting-container-standards==0.1.16
+ + mpmath==1.3.0
+ + msgspec==0.22.0
+ + multidict==7.2.1
+ + nccl-extensions==0.1.0
+ + nccl4py==0.6.0
+ + networkx==3.7
+ + ninja==1.13.2
+ + numba==0.65.0
+ + numpy==2.3.5
+ + nvidia-cublas==13.1.1.3
+ + nvidia-cuda-cccl==13.3.4.3.1
+ + nvidia-cuda-crt==13.4.92
+ + nvidia-cuda-cupti==13.0.85
+ + nvidia-cuda-nvcc==13.4.92
+ + nvidia-cuda-nvrtc==13.0.88
+ + nvidia-cuda-runtime==13.0.96
+ + nvidia-cudnn-cu13==9.20.0.48
+ + nvidia-cudnn-frontend==1.32.1
+ + nvidia-cufft==12.0.0.61
+ + nvidia-cufile==1.15.1.6
+ + nvidia-curand==10.4.0.35
+ + nvidia-cusolver==12.0.4.66
+ + nvidia-cusparse==12.6.3.3
+ + nvidia-cusparselt-cu13==0.8.1
+ + nvidia-cutlass-dsl==4.8.0
+ + nvidia-cutlass-dsl-libs-base==4.8.0
+ + nvidia-cutlass-dsl-libs-core==4.8.0
+ + nvidia-cutlass-dsl-libs-cu12==4.8.0
+ + nvidia-cutlass-dsl-libs-cu13==4.8.0
+ + nvidia-ml-py==13.615.71
+ + nvidia-nccl-cu13==2.29.7
+ + nvidia-nvjitlink==13.4.92
+ + nvidia-nvshmem-cu13==3.4.5
+ + nvidia-nvtx==13.0.85
+ + nvidia-nvvm==13.4.92
+ + nvtx==0.2.15
+ + openai==3.42.0
+ + opencv-python-headless==5.0.0.93
+ + opentelemetry-api==1.45.2
+ + opentelemetry-exporter-http-transport==0.66b2
+ + opentelemetry-exporter-otlp==1.45.2
+ + opentelemetry-exporter-otlp-common==0.66b2
+ + opentelemetry-exporter-otlp-proto-common==1.45.2
+ + opentelemetry-exporter-otlp-proto-grpc==1.45.2
+ + opentelemetry-exporter-otlp-proto-http==1.45.2
+ + opentelemetry-proto==1.45.2
+ + opentelemetry-sdk==1.45.2
+ + opentelemetry-semantic-conventions==0.66b2
+ + opentelemetry-semantic-conventions-ai==0.5.1
+ + oss-harmony==0.0.12
+ + outlines-core==0.2.14
+ + packaging==26.3
+ + partial-json-parser==0.2.1.1.post7
+ + pillow==13.0.0
+ + prometheus-client==0.26.0
+ + prometheus-fastapi-instrumentator==8.1.0
+ + propcache==0.5.4
+ + protobuf==7.36.2
+ + psutil==7.2.2
+ + py-cpuinfo==9.0.0
+ + pybase64==1.5.1
+ + pycountry==26.2.16
+ + pycparser==3.12
+ + pydantic==2.14.2
+ + pydantic-core==2.50.2
+ + pydantic-extra-types==2.11.1
+ + pydantic-settings==2.16.2
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pynvvideocodec==2.0.4
+ + pyparsing==3.3.3
+ + python-dateutil==3.0.0
+ + python-dotenv==1.2.4
+ + python-json-logger==4.2.0
+ + python-multipart==0.0.33
+ + pyyaml==6.0.3
+ + pyzmq==27.2.0
+ + quack-kernels==0.6.5
+ + referencing==0.37.0
+ + regex==2026.9.29
+ + requests==2.34.2
+ + rich==15.0.0
+ + rich-toolkit==0.20.6
+ + rignore==0.8.1
+ + rpds-py==2026.9.1
+ + safetensors==0.8.0
+ + sentencepiece==0.2.2
+ + sentry-sdk==2.73.0
+ + setproctitle==1.3.8
+ + setuptools==80.10.2
+ + shellingham==1.5.4
+ + six==1.17.0
+ + sniffio==1.3.1
+ + sse-starlette==3.6.0
+ + starlette==1.10.0
+ + supervisor==4.3.0
+ + sympy==1.14.0
+ + tabulate==0.10.0
+ + tiktoken==0.14.0
+ + tilelang==0.1.12
+ + tokenizers==0.23.3
+ + tokenspeed-mla==0.2.15
+ + tokenspeed-triton==3.9.10.post20261028
+ + torch==2.13.0
+ + torch-c-dlpack-ext==0.1.5
+ + torchaudio==2.11.0
+ + torchcodec==0.17.0
+ + torchvision==0.28.0
+ + tqdm==4.70.1
+ + transformers==5.19.0
+ + triton==3.7.1
+ + truststore==0.10.5
+ + typer==0.27.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + tzdata==2026.6
+ + urllib3==2.8.0
+ + uvicorn==0.54.0
+ + uvloop==0.23.0
+ + vllm==0.32.0
+ + watchfiles==1.3.0
+ + websockets==17.4
+ + xgrammar==0.2.8
+ + yarl==1.25.1
+ + z3-solver==4.15.4.0
+=== Cubin Wheel Install ===
+FlashInfer version: 0.7.0.post1
+Wheel index: https://flashinfer.ai/whl
+Requirement: flashinfer-cubin==0.7.0.post1
+Command: /usr/bin/uv pip install --python /workspace/long_prompt/.venv/bin/python --upgrade --no-deps --index-url https://flashinfer.ai/whl flashinfer-cubin==0.7.0.post1
+Resolved 1 package in 523ms
+Downloading flashinfer-cubin (1.5GiB)
+ Downloaded flashinfer-cubin
+Prepared 1 package in 4m 54s
+Installed 1 package in 6m 12s
+ + flashinfer-cubin==0.7.0.post1
+✅ flashinfer-cubin installed successfully.
+=== JIT Cache Wheel Install ===
+FlashInfer version: 0.7.0.post1
+CUDA version: 13.0
+Wheel CUDA label: cu130
+Install mode: all
+Wheel index: https://flashinfer.ai/whl/cu130
+Requirement: flashinfer-jit-cache==0.7.0.post1+cu130
+Command: /usr/bin/uv pip install --python /workspace/long_prompt/.venv/bin/python --upgrade --index-url https://flashinfer.ai/whl/cu130 flashinfer-jit-cache==0.7.0.post1+cu130
+Resolved 7 packages in 17.79s
+Downloading flashinfer-jit-cache-sm103a (266.7MiB)
+Downloading flashinfer-jit-cache-sm89 (108.6MiB)
+Downloading flashinfer-jit-cache-sm120f (178.5MiB)
+Downloading flashinfer-jit-cache-sm80 (110.5MiB)
+Downloading flashinfer-jit-cache-sm100a (260.7MiB)
+Downloading flashinfer-jit-cache-sm90a (280.5MiB)
+ Downloaded flashinfer-jit-cache-sm89
+ Downloaded flashinfer-jit-cache-sm80
+ Downloaded flashinfer-jit-cache-sm120f
+ Downloaded flashinfer-jit-cache-sm90a
+ Downloaded flashinfer-jit-cache-sm103a
+ Downloaded flashinfer-jit-cache-sm100a
+Prepared 7 packages in 15.84s
+Installed 7 packages in 11m 35s
+ + flashinfer-jit-cache==0.7.0.post1+cu130
+ + flashinfer-jit-cache-sm100a==0.7.0.post1+cu130
+ + flashinfer-jit-cache-sm103a==0.7.0.post1+cu130
+ + flashinfer-jit-cache-sm120f==0.7.0.post1+cu130
+ + flashinfer-jit-cache-sm80==0.7.0.post1+cu130
+ + flashinfer-jit-cache-sm89==0.7.0.post1+cu130
+ + flashinfer-jit-cache-sm90a==0.7.0.post1+cu130
+✅ flashinfer-jit-cache installed successfully.
+energy counter mJ: 338607180822
+== 3. Start vLLM (logs in results/vllm_20261031_1846.log)
+vLLM KV cache capacity: 141583 tokens
+== 4. Experiment -> results/gpu_tp1_20261031_1846.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+warming up ...
+measuring idle power for 30 s ...
+idle W: {'gpu0': 122.1}
+KV cache capacity: 141583 tokens
+energy counter updates every 0.09997844696044922 s
+sweep  fresh  rep=0 pos=     - step=  - prompt=  65578 cached=0/0 ttft=3.987s prefill=2646.18J out=256
+sweep  fresh  rep=0 pos=     - step=  - prompt=   4141 cached=0/0 ttft=0.134s prefill=42.14J out=256
+sweep  fresh  rep=0 pos=     - step=  - prompt=  16428 cached=0/0 ttft=0.460s prefill=288.58J out=256
+sweep  fresh  rep=0 pos=     - step=  - prompt=   1072 cached=0/0 ttft=0.069s prefill=13.95J out=256
+sweep  fresh  rep=0 pos=     - step=  - prompt=  32813 cached=0/0 ttft=1.277s prefill=826.57J out=256
+sweep  fresh  rep=1 pos=     - step=  - prompt=  32814 cached=0/0 ttft=1.296s prefill=815.86J out=256
+sweep  fresh  rep=1 pos=     - step=  - prompt=   4142 cached=0/0 ttft=0.119s prefill=15.04J out=256
+sweep  fresh  rep=1 pos=     - step=  - prompt=   1069 cached=0/0 ttft=0.095s prefill=15.13J out=256
+sweep  fresh  rep=1 pos=     - step=  - prompt=  65580 cached=0/0 ttft=3.981s prefill=2631.10J out=256
+sweep  fresh  rep=1 pos=     - step=  - prompt=  16427 cached=0/0 ttft=0.477s prefill=266.62J out=256
+sweep  fresh  rep=2 pos=     - step=  - prompt=  32815 cached=0/0 ttft=1.302s prefill=816.76J out=256
+sweep  fresh  rep=2 pos=     - step=  - prompt=  65584 cached=0/0 ttft=3.982s prefill=2650.61J out=256
+sweep  fresh  rep=2 pos=     - step=  - prompt=   4141 cached=0/0 ttft=0.122s prefill=16.24J out=256
+sweep  fresh  rep=2 pos=     - step=  - prompt=  16432 cached=0/0 ttft=0.491s prefill=274.74J out=256
+sweep  fresh  rep=2 pos=     - step=  - prompt=   1068 cached=0/0 ttft=0.091s prefill=17.89J out=256
+append: skipping positions that exceed --max-model-len: [65536, 131072, 196608, 245760]
+append miss   rep=0 pos=     0 step= -1 prompt=     39 cached=0/0 ttft=0.020s prefill=2.59J out=256
+append hit    rep=0 pos=     0 step=  0 prompt=   1075 cached=32/39 ttft=0.068s prefill=6.64J out=256
+append hit    rep=0 pos=     0 step=  1 prompt=   2370 cached=1072/1075 ttft=0.070s prefill=12.76J out=256
+append hit    rep=0 pos=     0 step=  2 prompt=   3666 cached=2368/2370 ttft=0.070s prefill=14.33J out=256
+append hit    rep=0 pos=     0 step=  3 prompt=   4961 cached=3664/3666 ttft=0.097s prefill=12.69J out=256
+append hit    rep=0 pos=     0 step=  4 prompt=   6256 cached=4960/4961 ttft=0.132s prefill=12.76J out=256
+append hit    rep=0 pos=     0 step=  5 prompt=   7550 cached=6256/6256 ttft=0.102s prefill=14.01J out=256
+append hit    rep=0 pos=     0 step=  6 prompt=   8845 cached=7536/7550 ttft=0.113s prefill=35.85J out=256
+append hit    rep=0 pos=     0 step=  7 prompt=  10141 cached=8832/8845 ttft=0.111s prefill=42.44J out=256
+append_window hit rep=0 pos=0 N=1: 8 calls, 21.2 s, active energy 2364.7 J
+append miss   rep=0 pos= 16384 step= -1 prompt=  16421 cached=0/0 ttft=0.508s prefill=282.96J out=256
+append hit    rep=0 pos= 16384 step=  0 prompt=  17457 cached=16416/16421 ttft=0.176s prefill=35.26J out=256
+append hit    rep=0 pos= 16384 step=  1 prompt=  18752 cached=17456/17457 ttft=0.173s prefill=60.12J out=256
+append hit    rep=0 pos= 16384 step=  2 prompt=  20048 cached=18752/18752 ttft=0.165s prefill=35.41J out=256
+append hit    rep=0 pos= 16384 step=  3 prompt=  21344 cached=20048/20048 ttft=0.157s prefill=52.85J out=256
+append hit    rep=0 pos= 16384 step=  4 prompt=  22639 cached=21344/21344 ttft=0.170s prefill=53.24J out=256
+append hit    rep=0 pos= 16384 step=  5 prompt=  23934 cached=22640/22639 ttft=0.195s prefill=34.17J out=256
+append hit    rep=0 pos= 16384 step=  6 prompt=  25229 cached=23920/23934 ttft=0.198s prefill=65.23J out=256
+append hit    rep=0 pos= 16384 step=  7 prompt=  26525 cached=25216/25229 ttft=0.156s prefill=67.85J out=256
+append_window hit rep=0 pos=16384 N=1: 8 calls, 23.2 s, active energy 3163.0 J
+append miss   rep=0 pos= 32768 step= -1 prompt=  32805 cached=0/0 ttft=1.309s prefill=849.97J out=256
+append hit    rep=0 pos= 32768 step=  0 prompt=  33841 cached=32800/32805 ttft=0.208s prefill=43.16J out=256
+append hit    rep=0 pos= 32768 step=  1 prompt=  35137 cached=33840/33841 ttft=0.197s prefill=37.37J out=256
+append hit    rep=0 pos= 32768 step=  2 prompt=  36433 cached=35136/35137 ttft=0.212s prefill=68.66J out=256
+append hit    rep=0 pos= 32768 step=  3 prompt=  37729 cached=36432/36433 ttft=0.245s prefill=60.84J out=256
+append hit    rep=0 pos= 32768 step=  4 prompt=  39025 cached=37728/37729 ttft=0.251s prefill=50.70J out=256
+append hit    rep=0 pos= 32768 step=  5 prompt=  40321 cached=39024/39025 ttft=0.242s prefill=98.43J out=256
+append hit    rep=0 pos= 32768 step=  6 prompt=  41616 cached=40320/40321 ttft=0.245s prefill=95.02J out=256
+append hit    rep=0 pos= 32768 step=  7 prompt=  42912 cached=41616/41616 ttft=0.264s prefill=107.75J out=256
+append_window hit rep=0 pos=32768 N=1: 8 calls, 24.9 s, active energy 3936.1 J
+append miss   rep=0 pos=  4096 step= -1 prompt=   4133 cached=0/0 ttft=0.106s prefill=27.58J out=256
+append hit    rep=0 pos=  4096 step=  0 prompt=   5168 cached=4128/4133 ttft=0.114s prefill=14.08J out=256
+append hit    rep=0 pos=  4096 step=  1 prompt=   6463 cached=5168/5168 ttft=0.111s prefill=26.28J out=256
+append hit    rep=0 pos=  4096 step=  2 prompt=   7757 cached=6448/6463 ttft=0.115s prefill=33.88J out=256
+append hit    rep=0 pos=  4096 step=  3 prompt=   9052 cached=7744/7757 ttft=0.141s prefill=22.03J out=256
+append hit    rep=0 pos=  4096 step=  4 prompt=  10347 cached=9040/9052 ttft=0.149s prefill=33.97J out=256
+append hit    rep=0 pos=  4096 step=  5 prompt=  11641 cached=10336/10347 ttft=0.142s prefill=15.22J out=256
+append hit    rep=0 pos=  4096 step=  6 prompt=  12937 cached=11632/11641 ttft=0.131s prefill=29.07J out=256
+append hit    rep=0 pos=  4096 step=  7 prompt=  14231 cached=12928/12937 ttft=0.132s prefill=15.10J out=256
+append_window hit rep=0 pos=4096 N=1: 8 calls, 21.8 s, active energy 2567.0 J
+append miss   rep=1 pos=     0 step= -1 prompt=     37 cached=0/0 ttft=0.031s prefill=0.00J out=256
+append hit    rep=1 pos=     0 step=  0 prompt=   1073 cached=32/37 ttft=0.094s prefill=26.60J out=256
+append hit    rep=1 pos=     0 step=  1 prompt=   2369 cached=1072/1073 ttft=0.072s prefill=8.71J out=256
+append hit    rep=1 pos=     0 step=  2 prompt=   3665 cached=2368/2369 ttft=0.095s prefill=17.15J out=256
+append hit    rep=1 pos=     0 step=  3 prompt=   4961 cached=3664/3665 ttft=0.084s prefill=32.58J out=256
+append hit    rep=1 pos=     0 step=  4 prompt=   6257 cached=4960/4961 ttft=0.122s prefill=20.57J out=256
+append hit    rep=1 pos=     0 step=  5 prompt=   7551 cached=6256/6257 ttft=0.129s prefill=28.85J out=256
+append hit    rep=1 pos=     0 step=  6 prompt=   8847 cached=7536/7551 ttft=0.138s prefill=12.60J out=256
+append hit    rep=1 pos=     0 step=  7 prompt=  10141 cached=8832/8847 ttft=0.148s prefill=15.89J out=256
+append_window hit rep=1 pos=0 N=1: 8 calls, 20.8 s, active energy 2330.4 J
+append miss   rep=1 pos= 32768 step= -1 prompt=  32808 cached=0/0 ttft=1.343s prefill=820.73J out=256
+append hit    rep=1 pos= 32768 step=  0 prompt=  33843 cached=32800/32808 ttft=0.217s prefill=69.68J out=256
+append hit    rep=1 pos= 32768 step=  1 prompt=  35138 cached=33840/33843 ttft=0.222s prefill=73.65J out=256
+append hit    rep=1 pos= 32768 step=  2 prompt=  36434 cached=35136/35138 ttft=0.238s prefill=95.04J out=256
+append hit    rep=1 pos= 32768 step=  3 prompt=  37730 cached=36432/36434 ttft=0.238s prefill=60.22J out=256
+append hit    rep=1 pos= 32768 step=  4 prompt=  39026 cached=37728/37730 ttft=0.235s prefill=83.44J out=256
+append hit    rep=1 pos= 32768 step=  5 prompt=  40322 cached=39024/39026 ttft=0.239s prefill=69.67J out=256
+append hit    rep=1 pos= 32768 step=  6 prompt=  41616 cached=40320/40322 ttft=0.259s prefill=84.19J out=256
+append hit    rep=1 pos= 32768 step=  7 prompt=  42912 cached=41616/41616 ttft=0.265s prefill=81.37J out=256
+append_window hit rep=1 pos=32768 N=1: 8 calls, 24.4 s, active energy 3940.9 J
+append miss   rep=1 pos= 16384 step= -1 prompt=  16425 cached=0/0 ttft=0.491s prefill=311.75J out=256
+append hit    rep=1 pos= 16384 step=  0 prompt=  17460 cached=16416/16425 ttft=0.146s prefill=36.67J out=256
+append hit    rep=1 pos= 16384 step=  1 prompt=  18756 cached=17456/17460 ttft=0.150s prefill=36.99J out=256
+append hit    rep=1 pos= 16384 step=  2 prompt=  20052 cached=18752/18756 ttft=0.169s prefill=44.40J out=256
+append hit    rep=1 pos= 16384 step=  3 prompt=  21348 cached=20048/20052 ttft=0.184s prefill=39.07J out=256
+append hit    rep=1 pos= 16384 step=  4 prompt=  22643 cached=21344/21348 ttft=0.189s prefill=39.35J out=256
+append hit    rep=1 pos= 16384 step=  5 prompt=  23939 cached=22640/22643 ttft=0.185s prefill=39.15J out=256
+append hit    rep=1 pos= 16384 step=  6 prompt=  25234 cached=23936/23939 ttft=0.176s prefill=60.57J out=256
+append hit    rep=1 pos= 16384 step=  7 prompt=  26528 cached=25232/25234 ttft=0.160s prefill=56.68J out=256
+append_window hit rep=1 pos=16384 N=1: 8 calls, 22.6 s, active energy 3160.3 J
+append miss   rep=1 pos=  4096 step= -1 prompt=   4132 cached=0/0 ttft=0.106s prefill=40.98J out=256
+append hit    rep=1 pos=  4096 step=  0 prompt=   5167 cached=4128/4132 ttft=0.113s prefill=28.92J out=256
+append hit    rep=1 pos=  4096 step=  1 prompt=   6462 cached=5152/5167 ttft=0.123s prefill=36.29J out=256
+append hit    rep=1 pos=  4096 step=  2 prompt=   7757 cached=6448/6462 ttft=0.131s prefill=17.72J out=256
+append hit    rep=1 pos=  4096 step=  3 prompt=   9052 cached=7744/7757 ttft=0.133s prefill=30.32J out=256
+append hit    rep=1 pos=  4096 step=  4 prompt=  10346 cached=9040/9052 ttft=0.145s prefill=12.57J out=256
+append hit    rep=1 pos=  4096 step=  5 prompt=  11642 cached=10336/10346 ttft=0.155s prefill=12.62J out=256
+append hit    rep=1 pos=  4096 step=  6 prompt=  12938 cached=11632/11642 ttft=0.148s prefill=32.78J out=256
+append hit    rep=1 pos=  4096 step=  7 prompt=  14234 cached=12928/12938 ttft=0.147s prefill=40.16J out=256
+append_window hit rep=1 pos=4096 N=1: 8 calls, 21.4 s, active energy 2541.7 J
+append miss   rep=2 pos=     0 step= -1 prompt=     39 cached=0/0 ttft=0.032s prefill=7.28J out=256
+append hit    rep=2 pos=     0 step=  0 prompt=   1074 cached=32/39 ttft=0.087s prefill=11.36J out=256
+append hit    rep=2 pos=     0 step=  1 prompt=   2370 cached=1072/1074 ttft=0.090s prefill=20.43J out=256
+append hit    rep=2 pos=     0 step=  2 prompt=   3665 cached=2368/2370 ttft=0.108s prefill=12.60J out=256
+append hit    rep=2 pos=     0 step=  3 prompt=   4961 cached=3664/3665 ttft=0.112s prefill=12.58J out=256
+append hit    rep=2 pos=     0 step=  4 prompt=   6257 cached=4960/4961 ttft=0.122s prefill=12.60J out=256
+append hit    rep=2 pos=     0 step=  5 prompt=   7552 cached=6256/6257 ttft=0.129s prefill=43.04J out=256
+append hit    rep=2 pos=     0 step=  6 prompt=   8846 cached=7552/7552 ttft=0.136s prefill=13.62J out=256
+append hit    rep=2 pos=     0 step=  7 prompt=  10142 cached=8832/8846 ttft=0.143s prefill=30.44J out=256
+append_window hit rep=2 pos=0 N=1: 8 calls, 20.8 s, active energy 2347.9 J
+append miss   rep=2 pos= 32768 step= -1 prompt=  32806 cached=0/0 ttft=1.272s prefill=830.40J out=256
+append hit    rep=2 pos= 32768 step=  0 prompt=  33842 cached=32800/32806 ttft=0.216s prefill=29.37J out=256
+append hit    rep=2 pos= 32768 step=  1 prompt=  35138 cached=33840/33842 ttft=0.235s prefill=52.11J out=256
+append hit    rep=2 pos= 32768 step=  2 prompt=  36434 cached=35136/35138 ttft=0.231s prefill=95.30J out=256
+append hit    rep=2 pos= 32768 step=  3 prompt=  37728 cached=36432/36434 ttft=0.213s prefill=88.96J out=256
+append hit    rep=2 pos= 32768 step=  4 prompt=  39023 cached=37728/37728 ttft=0.226s prefill=64.51J out=256
+append hit    rep=2 pos= 32768 step=  5 prompt=  40319 cached=39024/39023 ttft=0.244s prefill=97.12J out=256
+append hit    rep=2 pos= 32768 step=  6 prompt=  41615 cached=40304/40319 ttft=0.260s prefill=93.68J out=256
+append hit    rep=2 pos= 32768 step=  7 prompt=  42910 cached=41600/41615 ttft=0.228s prefill=76.62J out=256
+append_window hit rep=2 pos=32768 N=1: 8 calls, 24.3 s, active energy 3916.4 J
+append miss   rep=2 pos= 16384 step= -1 prompt=  16421 cached=0/0 ttft=0.476s prefill=294.23J out=256
+append hit    rep=2 pos= 16384 step=  0 prompt=  17457 cached=16416/16421 ttft=0.159s prefill=41.24J out=256
+append hit    rep=2 pos= 16384 step=  1 prompt=  18753 cached=17456/17457 ttft=0.173s prefill=50.84J out=256
+append hit    rep=2 pos= 16384 step=  2 prompt=  20049 cached=18752/18753 ttft=0.177s prefill=50.19J out=256
+append hit    rep=2 pos= 16384 step=  3 prompt=  21344 cached=20048/20049 ttft=0.183s prefill=33.75J out=256
+append hit    rep=2 pos= 16384 step=  4 prompt=  22639 cached=21344/21344 ttft=0.145s prefill=16.37J out=256
+append hit    rep=2 pos= 16384 step=  5 prompt=  23935 cached=22640/22639 ttft=0.173s prefill=28.59J out=256
+append hit    rep=2 pos= 16384 step=  6 prompt=  25231 cached=23920/23935 ttft=0.175s prefill=61.55J out=256
+append hit    rep=2 pos= 16384 step=  7 prompt=  26527 cached=25216/25231 ttft=0.143s prefill=13.01J out=256
+append_window hit rep=2 pos=16384 N=1: 8 calls, 22.6 s, active energy 3156.6 J
+append miss   rep=2 pos=  4096 step= -1 prompt=   4137 cached=0/0 ttft=0.119s prefill=28.61J out=256
+append hit    rep=2 pos=  4096 step=  0 prompt=   5173 cached=4128/4137 ttft=0.114s prefill=12.52J out=256
+append hit    rep=2 pos=  4096 step=  1 prompt=   6468 cached=5168/5173 ttft=0.121s prefill=12.64J out=256
+append hit    rep=2 pos=  4096 step=  2 prompt=   7763 cached=6464/6468 ttft=0.134s prefill=35.24J out=256
+append hit    rep=2 pos=  4096 step=  3 prompt=   9058 cached=7760/7763 ttft=0.139s prefill=13.56J out=256
+append hit    rep=2 pos=  4096 step=  4 prompt=  10352 cached=9056/9058 ttft=0.143s prefill=15.21J out=256
+append hit    rep=2 pos=  4096 step=  5 prompt=  11647 cached=10352/10352 ttft=0.147s prefill=15.42J out=256
+append hit    rep=2 pos=  4096 step=  6 prompt=  12943 cached=11632/11647 ttft=0.158s prefill=12.67J out=256
+append hit    rep=2 pos=  4096 step=  7 prompt=  14239 cached=12928/12943 ttft=0.157s prefill=50.23J out=256
+append_window hit rep=2 pos=4096 N=1: 8 calls, 21.4 s, active energy 2536.6 J
+conc N=4: skipping positions that would overflow cache memory: [65536, 131072]
+conc   miss   rep=0 pos=     0 step= -1 prompt=     37 cached=0/0 ttft=0.070s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     37 cached=0/0 ttft=0.075s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     37 cached=0/0 ttft=0.075s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     36 cached=0/0 ttft=0.074s prefill=nanJ out=256
+conc_window miss rep=0 pos=0 N=4: 4 calls, 2.3 s, active energy 583.5 J
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1073 cached=32/37 ttft=0.172s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1072 cached=32/37 ttft=0.185s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1073 cached=32/37 ttft=0.184s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1071 cached=32/36 ttft=0.184s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2369 cached=1072/1073 ttft=0.161s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2367 cached=1072/1072 ttft=0.186s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2369 cached=1072/1073 ttft=0.185s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2365 cached=1056/1071 ttft=0.184s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3664 cached=2368/2369 ttft=0.162s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3663 cached=2352/2367 ttft=0.195s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3664 cached=2368/2369 ttft=0.194s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3659 cached=2352/2365 ttft=0.193s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  3 prompt=   4960 cached=3664/3664 ttft=0.167s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  3 prompt=   4959 cached=3648/3663 ttft=0.211s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  3 prompt=   4960 cached=3664/3664 ttft=0.210s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  3 prompt=   4955 cached=3648/3659 ttft=0.209s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  4 prompt=   6255 cached=4960/4960 ttft=0.182s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  4 prompt=   6255 cached=4944/4959 ttft=0.232s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  4 prompt=   6256 cached=4960/4960 ttft=0.232s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  4 prompt=   6251 cached=4944/4955 ttft=0.231s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  5 prompt=   7550 cached=6240/6255 ttft=0.187s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  5 prompt=   7550 cached=6240/6255 ttft=0.246s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  5 prompt=   7552 cached=6256/6256 ttft=0.245s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  5 prompt=   7546 cached=6240/6251 ttft=0.245s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  6 prompt=   8844 cached=7536/7550 ttft=0.200s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  6 prompt=   8845 cached=7536/7550 ttft=0.269s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  6 prompt=   8847 cached=7552/7552 ttft=0.268s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  6 prompt=   8842 cached=7536/7546 ttft=0.267s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  7 prompt=  10140 cached=8832/8844 ttft=0.189s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  7 prompt=  10141 cached=8832/8845 ttft=0.267s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  7 prompt=  10142 cached=8832/8847 ttft=0.267s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  7 prompt=  10138 cached=8832/8842 ttft=0.266s prefill=nanJ out=256
+conc_window hit rep=0 pos=0 N=4: 32 calls, 18.6 s, active energy 6367.4 J
+conc   miss   rep=0 pos= 16384 step= -1 prompt=  16426 cached=0/0 ttft=0.678s prefill=nanJ out=256
+conc   miss   rep=0 pos= 16384 step= -1 prompt=  16423 cached=0/0 ttft=1.105s prefill=nanJ out=256
+conc   miss   rep=0 pos= 16384 step= -1 prompt=  16422 cached=0/0 ttft=1.513s prefill=nanJ out=256
+conc   miss   rep=0 pos= 16384 step= -1 prompt=  16423 cached=0/0 ttft=1.781s prefill=nanJ out=256
+conc_window miss rep=0 pos=16384 N=4: 4 calls, 4.5 s, active energy 1899.3 J
+conc   hit    rep=0 pos= 16384 step=  0 prompt=  17462 cached=16416/16426 ttft=0.248s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  0 prompt=  17458 cached=16416/16423 ttft=0.359s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  0 prompt=  17458 cached=16416/16422 ttft=0.359s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  0 prompt=  17459 cached=16416/16423 ttft=0.358s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  1 prompt=  18756 cached=17456/17462 ttft=0.219s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  1 prompt=  18754 cached=17456/17458 ttft=0.353s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  1 prompt=  18754 cached=17456/17458 ttft=0.352s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  1 prompt=  18755 cached=17456/17459 ttft=0.351s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  2 prompt=  20051 cached=18752/18756 ttft=0.261s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  2 prompt=  20050 cached=18752/18754 ttft=0.403s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  2 prompt=  20050 cached=18752/18754 ttft=0.402s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  2 prompt=  20051 cached=18752/18755 ttft=0.401s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  3 prompt=  21347 cached=20048/20051 ttft=0.255s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  3 prompt=  21345 cached=20048/20050 ttft=0.402s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  3 prompt=  21345 cached=20048/20050 ttft=0.401s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  3 prompt=  21346 cached=20048/20051 ttft=0.400s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  4 prompt=  22643 cached=21344/21347 ttft=0.264s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  4 prompt=  22641 cached=21344/21345 ttft=0.421s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  4 prompt=  22640 cached=21344/21345 ttft=0.419s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  4 prompt=  22641 cached=21344/21346 ttft=0.418s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  5 prompt=  23938 cached=22640/22643 ttft=0.273s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  5 prompt=  23935 cached=22640/22641 ttft=0.434s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  5 prompt=  23936 cached=22640/22640 ttft=0.433s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  5 prompt=  23937 cached=22640/22641 ttft=0.432s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  6 prompt=  25232 cached=23936/23938 ttft=0.276s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  6 prompt=  25231 cached=23920/23935 ttft=0.443s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  6 prompt=  25232 cached=23936/23936 ttft=0.442s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  6 prompt=  25232 cached=23936/23937 ttft=0.441s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  7 prompt=  26528 cached=25232/25232 ttft=0.289s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  7 prompt=  26527 cached=25216/25231 ttft=0.468s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  7 prompt=  26527 cached=25232/25232 ttft=0.467s prefill=nanJ out=256
+conc   hit    rep=0 pos= 16384 step=  7 prompt=  26527 cached=25232/25232 ttft=0.466s prefill=nanJ out=256
+conc_window hit rep=0 pos=16384 N=4: 32 calls, 24.3 s, active energy 9166.2 J
+conc   miss   rep=1 pos=     0 step= -1 prompt=     39 cached=0/0 ttft=0.068s prefill=nanJ out=256
+conc   miss   rep=1 pos=     0 step= -1 prompt=     37 cached=0/0 ttft=0.071s prefill=nanJ out=256
+conc   miss   rep=1 pos=     0 step= -1 prompt=     36 cached=0/0 ttft=0.069s prefill=nanJ out=256
+conc   miss   rep=1 pos=     0 step= -1 prompt=     36 cached=0/0 ttft=0.070s prefill=nanJ out=256
+conc_window miss rep=1 pos=0 N=4: 4 calls, 2.3 s, active energy 613.4 J
+conc   hit    rep=1 pos=     0 step=  0 prompt=   1075 cached=32/39 ttft=0.157s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  0 prompt=   1073 cached=32/37 ttft=0.171s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  0 prompt=   1071 cached=32/36 ttft=0.170s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  0 prompt=   1071 cached=32/36 ttft=0.171s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  1 prompt=   2369 cached=1072/1075 ttft=0.156s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  1 prompt=   2369 cached=1072/1073 ttft=0.182s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  1 prompt=   2365 cached=1056/1071 ttft=0.182s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  1 prompt=   2367 cached=1056/1071 ttft=0.181s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  2 prompt=   3664 cached=2368/2369 ttft=0.174s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  2 prompt=   3664 cached=2368/2369 ttft=0.209s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  2 prompt=   3661 cached=2352/2365 ttft=0.208s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  2 prompt=   3663 cached=2352/2367 ttft=0.207s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  3 prompt=   4960 cached=3664/3664 ttft=0.184s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  3 prompt=   4959 cached=3664/3664 ttft=0.225s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  3 prompt=   4955 cached=3648/3661 ttft=0.224s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  3 prompt=   4959 cached=3648/3663 ttft=0.223s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  4 prompt=   6255 cached=4960/4960 ttft=0.175s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  4 prompt=   6255 cached=4944/4959 ttft=0.227s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  4 prompt=   6254 cached=4944/4959 ttft=0.226s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  4 prompt=   6251 cached=4944/4955 ttft=0.226s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  5 prompt=   7550 cached=6256/6255 ttft=0.193s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  5 prompt=   7549 cached=6256/6255 ttft=0.251s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  5 prompt=   7549 cached=6240/6254 ttft=0.250s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  5 prompt=   7547 cached=6240/6251 ttft=0.250s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  6 prompt=   8845 cached=7536/7550 ttft=0.203s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  6 prompt=   8845 cached=7536/7549 ttft=0.277s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  6 prompt=   8843 cached=7536/7549 ttft=0.276s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  6 prompt=   8842 cached=7536/7547 ttft=0.275s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  7 prompt=  10141 cached=8832/8845 ttft=0.207s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  7 prompt=  10141 cached=8848/8845 ttft=0.283s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  7 prompt=  10138 cached=8848/8843 ttft=0.283s prefill=nanJ out=256
+conc   hit    rep=1 pos=     0 step=  7 prompt=  10138 cached=8832/8842 ttft=0.282s prefill=nanJ out=256
+conc_window hit rep=1 pos=0 N=4: 32 calls, 18.7 s, active energy 6461.4 J
+conc   miss   rep=1 pos= 16384 step= -1 prompt=  16423 cached=0/0 ttft=0.681s prefill=nanJ out=256
+conc   miss   rep=1 pos= 16384 step= -1 prompt=  16422 cached=0/0 ttft=1.112s prefill=nanJ out=256
+conc   miss   rep=1 pos= 16384 step= -1 prompt=  16419 cached=0/0 ttft=1.516s prefill=nanJ out=256
+conc   miss   rep=1 pos= 16384 step= -1 prompt=  16416 cached=0/0 ttft=1.797s prefill=nanJ out=256
+conc_window miss rep=1 pos=16384 N=4: 4 calls, 4.5 s, active energy 1911.3 J
+conc   hit    rep=1 pos= 16384 step=  0 prompt=  17459 cached=16416/16423 ttft=0.255s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  0 prompt=  17458 cached=16416/16422 ttft=0.357s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  0 prompt=  17452 cached=16400/16416 ttft=0.355s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  0 prompt=  17455 cached=16416/16419 ttft=0.356s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  1 prompt=  18755 cached=17456/17459 ttft=0.246s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  1 prompt=  18753 cached=17456/17458 ttft=0.380s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  1 prompt=  18748 cached=17440/17452 ttft=0.379s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  1 prompt=  18751 cached=17440/17455 ttft=0.378s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  2 prompt=  20051 cached=18752/18755 ttft=0.260s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  2 prompt=  20048 cached=18752/18753 ttft=0.399s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  2 prompt=  20044 cached=18736/18748 ttft=0.398s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  2 prompt=  20046 cached=18736/18751 ttft=0.396s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  3 prompt=  21346 cached=20048/20051 ttft=0.261s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  3 prompt=  21343 cached=20048/20048 ttft=0.404s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  3 prompt=  21338 cached=20032/20044 ttft=0.404s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  3 prompt=  21342 cached=20048/20046 ttft=0.402s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  4 prompt=  22641 cached=21344/21346 ttft=0.278s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  4 prompt=  22638 cached=21328/21343 ttft=0.431s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  4 prompt=  22634 cached=21328/21338 ttft=0.429s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  4 prompt=  22638 cached=21328/21342 ttft=0.428s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  5 prompt=  23937 cached=22640/22641 ttft=0.279s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  5 prompt=  23933 cached=22624/22638 ttft=0.444s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  5 prompt=  23930 cached=22624/22634 ttft=0.442s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  5 prompt=  23934 cached=22624/22638 ttft=0.441s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  6 prompt=  25232 cached=23936/23937 ttft=0.297s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  6 prompt=  25229 cached=23920/23933 ttft=0.465s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  6 prompt=  25226 cached=23920/23930 ttft=0.464s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  6 prompt=  25230 cached=23920/23934 ttft=0.463s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  7 prompt=  26528 cached=25232/25232 ttft=0.295s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  7 prompt=  26524 cached=25216/25229 ttft=0.477s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  7 prompt=  26520 cached=25216/25226 ttft=0.476s prefill=nanJ out=256
+conc   hit    rep=1 pos= 16384 step=  7 prompt=  26524 cached=25216/25230 ttft=0.475s prefill=nanJ out=256
+conc_window hit rep=1 pos=16384 N=4: 32 calls, 24.4 s, active energy 9258.9 J
+conc N=16: skipping positions that would overflow cache memory: [0, 16384, 65536, 131072]
+agent  cached rep=0 pos=     - step=  0 prompt=  17460 cached=0/0 ttft=0.521s prefill=316.80J out=256
+agent  cached rep=0 pos=     - step=  1 prompt=  18756 cached=17456/17460 ttft=0.135s prefill=48.72J out=256
+agent  cached rep=0 pos=     - step=  2 prompt=  20052 cached=18752/18756 ttft=0.176s prefill=48.99J out=256
+agent  cached rep=0 pos=     - step=  3 prompt=  21346 cached=20048/20052 ttft=0.168s prefill=49.85J out=256
+agent  cached rep=0 pos=     - step=  4 prompt=  22642 cached=21344/21346 ttft=0.191s prefill=24.87J out=256
+agent  cached rep=0 pos=     - step=  5 prompt=  23938 cached=22640/22642 ttft=0.191s prefill=48.22J out=256
+agent  cached rep=0 pos=     - step=  6 prompt=  25234 cached=23936/23938 ttft=0.178s prefill=40.33J out=256
+agent  cached rep=0 pos=     - step=  7 prompt=  26529 cached=25232/25234 ttft=0.175s prefill=61.87J out=256
+agent  cached rep=0 pos=     - step=  8 prompt=  27825 cached=26528/26529 ttft=0.193s prefill=73.99J out=256
+agent  cached rep=0 pos=     - step=  9 prompt=  29121 cached=27824/27825 ttft=0.186s prefill=22.28J out=256
+agent  cached rep=0 pos=     - step= 10 prompt=  30417 cached=29120/29121 ttft=0.215s prefill=65.49J out=256
+agent  cached rep=0 pos=     - step= 11 prompt=  31712 cached=30416/30417 ttft=0.220s prefill=52.22J out=256
+agent  cached rep=0 pos=     - step= 12 prompt=  33007 cached=31712/31712 ttft=0.208s prefill=61.80J out=256
+agent  cached rep=0 pos=     - step= 13 prompt=  34302 cached=32992/33007 ttft=0.232s prefill=66.66J out=256
+agent  cached rep=0 pos=     - step= 14 prompt=  35598 cached=34288/34302 ttft=0.198s prefill=78.19J out=256
+agent  cached rep=0 pos=     - step= 15 prompt=  36894 cached=35584/35598 ttft=0.247s prefill=59.24J out=256
+agent  cached rep=0 pos=     - step= 16 prompt=  38189 cached=36880/36894 ttft=0.231s prefill=64.30J out=256
+agent  cached rep=0 pos=     - step= 17 prompt=  39484 cached=38176/38189 ttft=0.238s prefill=78.36J out=256
+agent  cached rep=0 pos=     - step= 18 prompt=  40778 cached=39488/39484 ttft=0.254s prefill=102.41J out=256
+agent  cached rep=0 pos=     - step= 19 prompt=  42074 cached=40768/40778 ttft=0.218s prefill=38.80J out=256
+agent  cached rep=0 pos=     - step= 20 prompt=  43370 cached=42064/42074 ttft=0.262s prefill=106.20J out=256
+agent  cached rep=0 pos=     - step= 21 prompt=  44666 cached=43360/43370 ttft=0.240s prefill=78.93J out=256
+agent  cached rep=0 pos=     - step= 22 prompt=  45962 cached=44656/44666 ttft=0.201s prefill=63.39J out=256
+agent  cached rep=0 pos=     - step= 23 prompt=  47257 cached=45952/45962 ttft=0.283s prefill=107.95J out=256
+agent  cached rep=0 pos=     - step= 24 prompt=  48553 cached=47248/47257 ttft=0.289s prefill=118.20J out=256
+agent  cached rep=0 pos=     - step= 25 prompt=  49849 cached=48544/48553 ttft=0.293s prefill=87.64J out=256
+agent  cached rep=0 pos=     - step= 26 prompt=  51144 cached=49840/49849 ttft=0.301s prefill=107.52J out=256
+agent  cached rep=0 pos=     - step= 27 prompt=  52440 cached=51136/51144 ttft=0.305s prefill=89.06J out=256
+agent  cached rep=0 pos=     - step= 28 prompt=  53735 cached=52432/52440 ttft=0.248s prefill=56.75J out=256
+agent  cached rep=0 pos=     - step= 29 prompt=  55030 cached=53728/53735 ttft=0.310s prefill=86.84J out=256
+agent  cached rep=0 pos=     - step= 30 prompt=  56326 cached=55024/55030 ttft=0.301s prefill=110.95J out=256
+agent  cached rep=0 pos=     - step= 31 prompt=  57621 cached=56320/56326 ttft=0.313s prefill=107.46J out=256
+agent  cached rep=0 pos=     - step= 32 prompt=  58916 cached=57616/57621 ttft=0.340s prefill=111.92J out=256
+agent  cached rep=0 pos=     - step= 33 prompt=  60212 cached=58912/58916 ttft=0.337s prefill=113.90J out=256
+agent  cached rep=0 pos=     - step= 34 prompt=  61507 cached=60208/60212 ttft=0.334s prefill=149.84J out=256
+agent  cached rep=0 pos=     - step= 35 prompt=  62803 cached=61504/61507 ttft=0.301s prefill=99.54J out=256
+agent  cached rep=0 pos=     - step= 36 prompt=  64098 cached=62800/62803 ttft=0.299s prefill=92.51J out=256
+agent  cached rep=0 pos=     - step= 37 prompt=  65394 cached=64096/64098 ttft=0.342s prefill=107.71J out=256
+agent  cached rep=0 pos=     - step= 38 prompt=  66690 cached=65392/65394 ttft=0.333s prefill=98.67J out=256
+agent  cached rep=0 pos=     - step= 39 prompt=  67985 cached=66688/66690 ttft=0.356s prefill=127.70J out=256
+agent  cached rep=0 pos=     - step= 40 prompt=  69281 cached=67984/67985 ttft=0.375s prefill=153.30J out=256
+session cached rep=0 pos=- N=1: 41 calls, 127.9 s, active energy 21542.1 J
+agent  bust   rep=0 pos=     - step=  0 prompt=  17460 cached=0/0 ttft=0.529s prefill=323.15J out=256
+agent  bust   rep=0 pos=     - step=  1 prompt=  18755 cached=0/0 ttft=0.576s prefill=349.46J out=256
+agent  bust   rep=0 pos=     - step=  2 prompt=  20053 cached=0/0 ttft=0.635s prefill=374.43J out=256
+agent  bust   rep=0 pos=     - step=  3 prompt=  21343 cached=0/0 ttft=0.713s prefill=450.98J out=256
+agent  bust   rep=0 pos=     - step=  4 prompt=  22643 cached=0/0 ttft=0.728s prefill=440.45J out=256
+agent  bust   rep=0 pos=     - step=  5 prompt=  23935 cached=0/0 ttft=0.778s prefill=498.31J out=256
+agent  bust   rep=0 pos=     - step=  6 prompt=  25235 cached=0/0 ttft=0.899s prefill=565.30J out=256
+agent  bust   rep=0 pos=     - step=  7 prompt=  26530 cached=0/0 ttft=0.952s prefill=604.20J out=256
+agent  bust   rep=0 pos=     - step=  8 prompt=  27824 cached=0/0 ttft=1.031s prefill=644.65J out=256
+agent  bust   rep=0 pos=     - step=  9 prompt=  29121 cached=0/0 ttft=1.100s prefill=707.73J out=256
+agent  bust   rep=0 pos=     - step= 10 prompt=  30418 cached=0/0 ttft=1.157s prefill=747.15J out=256
+agent  bust   rep=0 pos=     - step= 11 prompt=  31712 cached=0/0 ttft=1.226s prefill=765.76J out=256
+agent  bust   rep=0 pos=     - step= 12 prompt=  33007 cached=0/0 ttft=1.315s prefill=848.28J out=256
+agent  bust   rep=0 pos=     - step= 13 prompt=  34303 cached=0/0 ttft=1.404s prefill=913.60J out=256
+agent  bust   rep=0 pos=     - step= 14 prompt=  35599 cached=0/0 ttft=1.487s prefill=928.81J out=256
+agent  bust   rep=0 pos=     - step= 15 prompt=  36893 cached=0/0 ttft=1.565s prefill=1021.08J out=256
+agent  bust   rep=0 pos=     - step= 16 prompt=  38187 cached=0/0 ttft=1.642s prefill=1044.82J out=256
+agent  bust   rep=0 pos=     - step= 17 prompt=  39485 cached=0/0 ttft=1.730s prefill=1102.49J out=256
+agent  bust   rep=0 pos=     - step= 18 prompt=  40778 cached=0/0 ttft=1.799s prefill=1196.63J out=256
+agent  bust   rep=0 pos=     - step= 19 prompt=  42074 cached=0/0 ttft=1.904s prefill=1249.21J out=256
+agent  bust   rep=0 pos=     - step= 20 prompt=  43371 cached=0/0 ttft=2.013s prefill=1304.71J out=256
+agent  bust   rep=0 pos=     - step= 21 prompt=  44666 cached=0/0 ttft=2.117s prefill=1396.95J out=256
+agent  bust   rep=0 pos=     - step= 22 prompt=  45962 cached=0/0 ttft=2.209s prefill=1457.59J out=256
+agent  bust   rep=0 pos=     - step= 23 prompt=  47257 cached=0/0 ttft=2.301s prefill=1502.47J out=256
+agent  bust   rep=0 pos=     - step= 24 prompt=  48550 cached=0/0 ttft=2.406s prefill=1591.34J out=256
+agent  bust   rep=0 pos=     - step= 25 prompt=  49852 cached=0/0 ttft=2.544s prefill=1684.55J out=256
+agent  bust   rep=0 pos=     - step= 26 prompt=  51143 cached=0/0 ttft=2.628s prefill=1736.59J out=256
+agent  bust   rep=0 pos=     - step= 27 prompt=  52439 cached=0/0 ttft=2.710s prefill=1823.49J out=256
+agent  bust   rep=0 pos=     - step= 28 prompt=  53738 cached=0/0 ttft=2.823s prefill=1897.73J out=256
+agent  bust   rep=0 pos=     - step= 29 prompt=  55030 cached=0/0 ttft=2.938s prefill=1977.05J out=256
+agent  bust   rep=0 pos=     - step= 30 prompt=  56322 cached=0/0 ttft=3.057s prefill=2057.97J out=256
+agent  bust   rep=0 pos=     - step= 31 prompt=  57624 cached=0/0 ttft=3.194s prefill=2149.77J out=256
+agent  bust   rep=0 pos=     - step= 32 prompt=  58915 cached=0/0 ttft=3.271s prefill=2183.67J out=256
+agent  bust   rep=0 pos=     - step= 33 prompt=  60208 cached=0/0 ttft=3.409s prefill=2292.53J out=256
+agent  bust   rep=0 pos=     - step= 34 prompt=  61507 cached=0/0 ttft=3.522s prefill=2379.02J out=256
+agent  bust   rep=0 pos=     - step= 35 prompt=  62805 cached=0/0 ttft=3.683s prefill=2450.38J out=256
+agent  bust   rep=0 pos=     - step= 36 prompt=  64098 cached=0/0 ttft=3.786s prefill=2562.99J out=256
+agent  bust   rep=0 pos=     - step= 37 prompt=  65391 cached=0/0 ttft=3.918s prefill=2652.88J out=256
+session bust rep=0 pos=- N=1: 38 calls, 183.6 s, active energy 58403.0 J
+== 5. Summary
+# Long-prompt results: `results/gpu_tp1_20261031_1846.jsonl`
+
+## 1. Fresh prompts by length (medians)
+
+| target | n | prompt tok | TTFT s | k tok/s | prefill J | J per 1k prompt tok | active J per 1k | decode J per out tok |
+|---|---|---|---|---|---|---|---|---|
+| 1,024 | 3 | 1,069 | 0.091 | 11.8 | 15.13 | 14.149 | 5.155 | 1.515 |
+| 4,096 | 3 | 4,141 | 0.122 | 33.9 | 16.24 | 3.922 | 0.318 | 1.728 |
+| 16,384 | 3 | 16,428 | 0.477 | 34.4 | 275 | 16.724 | 13.072 | 2.050 |
+| 32,768 | 3 | 32,814 | 1.296 | 25.3 | 817 | 24.891 | 20.045 | 2.326 |
+| 65,536 | 3 | 65,580 | 3.982 | 16.5 | 2,646 | 40.350 | 32.927 | 2.894 |
+
+## A. Cache hit vs miss at fixed context positions (medians, active energy)
+
+Miss: one call reading the context fresh. Hit: a call adding ~1k new tokens on top of the cached context (per-call value from the continuous window over the hits). Units: J.
+
+**Cache-read factor** = (hit call at C - hit call at C=0) / (fresh read of C). It is the extra energy that C tokens of cached context add to a call, as a fraction of reading them fresh. Agent footprint estimates assume 0.10, from API prices. The prefill-only column ignores the context's effect on writing the reply.
+
+| position C | miss prompt tok | miss prefill | miss call | hit cached tok | hit new tok | hit prefill | hit call | hit / miss call | cache-read factor | factor, prefill only |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 39 | 0.14 | 226 | 4,312 | 1,297 | 2.89 | 293 | 1.299 | - | - |
+| 4,096 | 4,133 | 14.69 | 300 | 8,400 | 1,306 | 3.26 | 318 | 1.058 | 1.649 | 0.026 |
+| 16,384 | 16,421 | 236 | 560 | 20,696 | 1,296 | 20.31 | 395 | 0.705 | 0.430 | 0.074 |
+| 32,768 | 32,806 | 675 | 1,060 | 37,080 | 1,297 | 47.65 | 492 | 0.464 | 0.294 | 0.066 |
+
+## B. Simultaneous sessions (medians, active energy per call, J)
+
+N sessions share the GPU. Per-call energy is a phase window's energy divided by its calls. Symmetric cache-read factor = (hit(C) - hit(0)) / (miss(C) - miss(0)) at the same N. Positions that would overflow the GPU's cache memory at that N were skipped. 'hits served from cache' is the share of hit calls with most of the prompt cached; below 100% means sessions evicted each other's caches.
+
+| sessions N | position C | miss per call | hit per call | hit / miss | hit TTFT s | hits served from cache | cache-read factor (symmetric) |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | 226 | 293 | 1.299 | 0.109 | - | - |
+| 1 | 4,096 | 300 | 318 | 1.058 | 0.136 | 100% | 0.326 |
+| 1 | 16,384 | 560 | 395 | 0.705 | 0.173 | 100% | 0.303 |
+| 1 | 32,768 | 1,060 | 492 | 0.464 | 0.236 | 100% | 0.238 |
+| 4 | 0 | 150 | 200 | 1.340 | 0.208 | - | - |
+| 4 | 16,384 | 476 | 288 | 0.604 | 0.400 | 100% | 0.268 |
+
+## 2. Agent turns: prefill, cached vs cache-busted (medians)
+
+Ratio is cached / busted prefill energy (or TTFT when no energy was measured). Busted sessions stop at --bust-max, so later turns have no busted value.
+
+| turn | prompt tok | cached tok | TTFT cached | TTFT busted | prefill J cached | prefill J busted | ratio |
+|---|---|---|---|---|---|---|---|
+| 0 | 17,460 | 0 | 0.521 | 0.529 | 317 | 323 | 0.980 |
+| 2 | 20,052 | 18,752 | 0.176 | 0.635 | 48.99 | 374 | 0.131 |
+| 4 | 22,642 | 21,344 | 0.191 | 0.728 | 24.87 | 440 | 0.056 |
+| 6 | 25,234 | 23,936 | 0.178 | 0.899 | 40.33 | 565 | 0.071 |
+| 8 | 27,824 | 26,528 | 0.193 | 1.031 | 73.99 | 645 | 0.115 |
+| 10 | 30,418 | 29,120 | 0.215 | 1.157 | 65.49 | 747 | 0.088 |
+| 12 | 33,007 | 31,712 | 0.208 | 1.315 | 61.80 | 848 | 0.073 |
+| 14 | 35,598 | 34,288 | 0.198 | 1.487 | 78.19 | 929 | 0.084 |
+| 16 | 38,188 | 36,880 | 0.231 | 1.642 | 64.30 | 1,045 | 0.062 |
+| 18 | 40,778 | 39,488 | 0.254 | 1.799 | 102 | 1,197 | 0.086 |
+| 20 | 43,370 | 42,064 | 0.262 | 2.013 | 106 | 1,305 | 0.081 |
+| 22 | 45,962 | 44,656 | 0.201 | 2.209 | 63.39 | 1,458 | 0.043 |
+| 24 | 48,552 | 47,248 | 0.289 | 2.406 | 118 | 1,591 | 0.074 |
+| 26 | 51,144 | 49,840 | 0.301 | 2.628 | 108 | 1,737 | 0.062 |
+| 28 | 53,736 | 52,432 | 0.248 | 2.823 | 56.75 | 1,898 | 0.030 |
+| 30 | 56,324 | 55,024 | 0.301 | 3.057 | 111 | 2,058 | 0.054 |
+| 32 | 58,916 | 57,616 | 0.340 | 3.271 | 112 | 2,184 | 0.051 |
+| 34 | 61,507 | 60,208 | 0.334 | 3.522 | 150 | 2,379 | 0.063 |
+| 36 | 64,098 | 62,800 | 0.299 | 3.786 | 92.51 | 2,563 | 0.036 |
+| 38 | 66,690 | 65,392 | 0.333 | - | 98.67 | - | - |
+| 40 | 69,281 | 67,984 | 0.375 | - | 153 | - | - |
+
+## 3. Whole agent session (medians over repeats)
+
+| condition | sessions | max context | prompt tok (sum over calls) | time s | prefill J | decode J | total J | J per output tok |
+|---|---|---|---|---|---|---|---|---|
+| cached | 1 | 69,281 | 1,778,197 | 70.9 | 3,579 | 25,495 | 29,074 | 2.770 |
+| bust | 1 | 65,391 | 1,574,233 | 131 | 49,878 | 23,264 | 73,142 | 7.519 |
+
+## 4. Whole-session window (one continuous measurement, idle subtracted)
+
+Robust when single calls are shorter than the energy counter's update interval.
+
+| condition | sessions | window s | new prompt tok | active J |
+|---|---|---|---|---|
+| cached | 1 | 128 | 69,509 | 21,542 |
+| bust | 1 | 184 | 1,574,233 | 58,403 |
+
+## W. Estimated water (mL, active energy)
+
+Water is estimated, not measured: energy x (on-site cooling water + PUE x power-station water), the method of Li et al. 'Making AI Less Thirsty'. GPU energy only, so a lower bound for the whole server. Scenarios (litres per kWh):
+
+- **low**: 1.61 L/kWh = on-site 0.2 + PUE 1.09 x off-site 1.29. WUE: Meta 2023 fleet 0.20 [S] (AWS 0.12, Microsoft 0.30 are withdrawal); EWIF: Texas grid, Li et al. Table 1; PUE: Google fleet 2024-25.
+- **central**: 4.22 L/kWh = on-site 0.55 + PUE 1.17 x off-site 3.14. Li et al. US averages: WUE 0.55, EWIF 3.14 (Reig et al., WRI 2020), PUE 1.17.
+- **high**: 7.85 L/kWh = on-site 1.15 + PUE 1.54 x off-site 4.35. WUE: Google fleet consumption 2024 (Elsworth et al. 2025); EWIF: LBNL 2024 US grid via Li et al.; PUE: Uptime 2025 survey [S]. Hydro-heavy grids reach EWIF 9.5.
+
+| context C | what | energy J | water mL, low | water mL, central | water mL, high |
+|---|---|---|---|---|---|
+| 0 | uncached call (miss) | 226 | 0.10 | 0.27 | 0.49 |
+| 0 | cached call (hit) | 293 | 0.13 | 0.34 | 0.64 |
+| 4,096 | uncached call (miss) | 300 | 0.13 | 0.35 | 0.65 |
+| 4,096 | cached call (hit) | 318 | 0.14 | 0.37 | 0.69 |
+| 16,384 | uncached call (miss) | 560 | 0.25 | 0.66 | 1.22 |
+| 16,384 | cached call (hit) | 395 | 0.18 | 0.46 | 0.86 |
+| 32,768 | uncached call (miss) | 1,060 | 0.47 | 1.24 | 2.31 |
+| 32,768 | cached call (hit) | 492 | 0.22 | 0.58 | 1.07 |
+| whole session | agent session, cached | 21,542 | 9.6 | 25.3 | 47.0 |
+| whole session | agent session, bust | 58,403 | 26.1 | 68.5 | 127 |
+
+cache check:
+  server-reported cached tokens match the expected count (within 10%) on 133 of 133 calls; median ratio 1.000
+  timing: 124 of 124 hits with 75%+ of the prompt cached started in under 60% of the time a fresh read of that length takes
+reference prompt-reading power: fresh 650.6 W
+flagged 153 of 202 calls:
+  short     sweep/fresh rep=0 turn=- prompt=4141 315.5 W  measured 42.1 J vs model 31.1 J
+  short     sweep/fresh rep=0 turn=- prompt=16428 627.2 W  measured 288.6 J vs model 284.9 J
+  short     sweep/fresh rep=0 turn=- prompt=1072 201.9 W  measured 13.9 J vs model -11.1 J
+  short     sweep/fresh rep=1 turn=- prompt=4142 126.3 W  measured 15.0 J vs model 31.1 J
+  short     sweep/fresh rep=1 turn=- prompt=1069 159.1 W  measured 15.1 J vs model -11.2 J
+  short     sweep/fresh rep=1 turn=- prompt=16427 558.8 W  measured 266.6 J vs model 284.9 J
+  short     sweep/fresh rep=2 turn=- prompt=4141 132.9 W  measured 16.2 J vs model 31.1 J
+  short     sweep/fresh rep=2 turn=- prompt=16432 559.1 W  measured 274.7 J vs model 285.0 J
+  short     sweep/fresh rep=2 turn=- prompt=1068 197.3 W  measured 17.9 J vs model -11.2 J
+  short     append/miss rep=0 turn=- prompt=39 128.9 W  measured 2.6 J vs model -23.5 J
+  short     append/hit rep=0 turn=- prompt=1075 98.2 W  measured 6.6 J vs model -11.1 J
+  short     append/hit rep=0 turn=- prompt=2370 181.6 W  measured 12.8 J vs model -7.1 J
+  short     append/hit rep=0 turn=- prompt=3666 203.4 W  measured 14.3 J vs model -5.6 J
+  short     append/hit rep=0 turn=- prompt=4961 130.8 W  measured 12.7 J vs model -4.1 J
+  short     append/hit rep=0 turn=- prompt=6256 96.3 W  measured 12.8 J vs model -2.6 J
+  short     append/hit rep=0 turn=- prompt=7550 137.8 W  measured 14.0 J vs model -1.1 J
+  short     append/hit rep=0 turn=- prompt=8845 317.6 W  measured 35.8 J vs model 0.7 J
+  short     append/hit rep=0 turn=- prompt=10141 383.7 W  measured 42.4 J vs model 2.2 J
+  short     append/hit rep=0 turn=- prompt=17457 200.1 W  measured 35.3 J vs model 3.8 J
+  short     append/hit rep=0 turn=- prompt=18752 347.0 W  measured 60.1 J vs model 12.0 J
+  short     append/hit rep=0 turn=- prompt=20048 215.2 W  measured 35.4 J vs model 13.5 J
+  short     append/hit rep=0 turn=- prompt=21344 337.7 W  measured 52.8 J vs model 15.0 J
+  short     append/hit rep=0 turn=- prompt=22639 312.7 W  measured 53.2 J vs model 16.5 J
+  short     append/hit rep=0 turn=- prompt=23934 175.6 W  measured 34.2 J vs model 17.9 J
+  short     append/hit rep=0 turn=- prompt=25229 329.2 W  measured 65.2 J vs model 19.9 J
+  short     append/hit rep=0 turn=- prompt=26525 433.6 W  measured 67.9 J vs model 21.5 J
+  short     append/hit rep=0 turn=- prompt=33841 207.5 W  measured 43.2 J vs model 19.1 J
+  short     append/hit rep=0 turn=- prompt=35137 189.3 W  measured 37.4 J vs model 31.1 J
+  short     append/hit rep=0 turn=- prompt=36433 323.7 W  measured 68.7 J vs model 32.6 J
+  short     append/hit rep=0 turn=- prompt=37729 248.5 W  measured 60.8 J vs model 34.1 J
+  short     append/hit rep=0 turn=- prompt=39025 202.2 W  measured 50.7 J vs model 35.6 J
+  short     append/hit rep=0 turn=- prompt=40321 407.4 W  measured 98.4 J vs model 37.1 J
+  short     append/hit rep=0 turn=- prompt=41616 387.8 W  measured 95.0 J vs model 38.6 J
+  short     append/hit rep=0 turn=- prompt=42912 408.8 W  measured 107.8 J vs model 40.1 J
+  short     append/miss rep=0 turn=- prompt=4133 261.3 W  measured 27.6 J vs model 31.0 J
+  short     append/hit rep=0 turn=- prompt=5168 123.0 W  measured 14.1 J vs model -7.7 J
+  short     append/hit rep=0 turn=- prompt=6463 237.2 W  measured 26.3 J vs model -2.3 J
+  short     append/hit rep=0 turn=- prompt=7757 295.2 W  measured 33.9 J vs model -0.6 J
+  short     append/hit rep=0 turn=- prompt=9052 155.9 W  measured 22.0 J vs model 0.9 J
+  short     append/hit rep=0 turn=- prompt=10347 227.6 W  measured 34.0 J vs model 2.4 J
+  short     append/hit rep=0 turn=- prompt=11641 106.8 W  measured 15.2 J vs model 3.9 J
+  short     append/hit rep=0 turn=- prompt=12937 222.6 W  measured 29.1 J vs model 5.4 J
+  short     append/hit rep=0 turn=- prompt=14231 114.0 W  measured 15.1 J vs model 6.9 J
+  short     append/miss rep=1 turn=- prompt=37 0.0 W  measured 0.0 J vs model -23.5 J
+  short     append/hit rep=1 turn=- prompt=1073 281.9 W  measured 26.6 J vs model -11.1 J
+  short     append/hit rep=1 turn=- prompt=2369 121.5 W  measured 8.7 J vs model -7.1 J
+  short     append/hit rep=1 turn=- prompt=3665 181.1 W  measured 17.2 J vs model -5.6 J
+  short     append/hit rep=1 turn=- prompt=4961 386.0 W  measured 32.6 J vs model -4.1 J
+  short     append/hit rep=1 turn=- prompt=6257 167.9 W  measured 20.6 J vs model -2.6 J
+  short     append/hit rep=1 turn=- prompt=7551 222.9 W  measured 28.8 J vs model -1.1 J
+  short     append/hit rep=1 turn=- prompt=8847 91.3 W  measured 12.6 J vs model 0.7 J
+  short     append/hit rep=1 turn=- prompt=10141 107.2 W  measured 15.9 J vs model 2.2 J
+  short     append/hit rep=1 turn=- prompt=33843 321.8 W  measured 69.7 J vs model 19.2 J
+  short     append/hit rep=1 turn=- prompt=35138 332.0 W  measured 73.6 J vs model 31.1 J
+  short     append/hit rep=1 turn=- prompt=36434 399.0 W  measured 95.0 J vs model 32.6 J
+  short     append/hit rep=1 turn=- prompt=37730 253.4 W  measured 60.2 J vs model 34.1 J
+  short     append/hit rep=1 turn=- prompt=39026 355.6 W  measured 83.4 J vs model 35.7 J
+  short     append/hit rep=1 turn=- prompt=40322 291.0 W  measured 69.7 J vs model 37.2 J
+  short     append/hit rep=1 turn=- prompt=41616 324.6 W  measured 84.2 J vs model 38.6 J
+  short     append/hit rep=1 turn=- prompt=42912 306.9 W  measured 81.4 J vs model 40.1 J
+  short     append/miss rep=1 turn=- prompt=16425 634.6 W  measured 311.8 J vs model 284.8 J
+  short     append/hit rep=1 turn=- prompt=17460 250.4 W  measured 36.7 J vs model 3.9 J
+  short     append/hit rep=1 turn=- prompt=18756 247.3 W  measured 37.0 J vs model 12.1 J
+  short     append/hit rep=1 turn=- prompt=20052 262.0 W  measured 44.4 J vs model 13.6 J
+  short     append/hit rep=1 turn=- prompt=21348 212.5 W  measured 39.1 J vs model 15.1 J
+  short     append/hit rep=1 turn=- prompt=22643 208.4 W  measured 39.3 J vs model 16.6 J
+  short     append/hit rep=1 turn=- prompt=23939 211.1 W  measured 39.1 J vs model 18.1 J
+  short     append/hit rep=1 turn=- prompt=25234 345.1 W  measured 60.6 J vs model 19.6 J
+  short     append/hit rep=1 turn=- prompt=26528 354.6 W  measured 56.7 J vs model 21.0 J
+  short     append/miss rep=1 turn=- prompt=4132 384.9 W  measured 41.0 J vs model 31.0 J
+  short     append/hit rep=1 turn=- prompt=5167 255.6 W  measured 28.9 J vs model -7.7 J
+  short     append/hit rep=1 turn=- prompt=6462 293.8 W  measured 36.3 J vs model -2.1 J
+  short     append/hit rep=1 turn=- prompt=7757 135.5 W  measured 17.7 J vs model -0.6 J
+  short     append/hit rep=1 turn=- prompt=9052 228.6 W  measured 30.3 J vs model 0.9 J
+  short     append/hit rep=1 turn=- prompt=10346 86.9 W  measured 12.6 J vs model 2.4 J
+  short     append/hit rep=1 turn=- prompt=11642 81.4 W  measured 12.6 J vs model 3.9 J
+  short     append/hit rep=1 turn=- prompt=12938 220.8 W  measured 32.8 J vs model 5.4 J
+  short     append/hit rep=1 turn=- prompt=14234 274.1 W  measured 40.2 J vs model 6.9 J
+  short     append/miss rep=2 turn=- prompt=39 227.6 W  measured 7.3 J vs model -23.5 J
+  short     append/hit rep=2 turn=- prompt=1074 130.0 W  measured 11.4 J vs model -11.1 J
+  short     append/hit rep=2 turn=- prompt=2370 226.6 W  measured 20.4 J vs model -7.1 J
+  short     append/hit rep=2 turn=- prompt=3665 116.9 W  measured 12.6 J vs model -5.6 J
+  short     append/hit rep=2 turn=- prompt=4961 112.6 W  measured 12.6 J vs model -4.1 J
+  short     append/hit rep=2 turn=- prompt=6257 103.4 W  measured 12.6 J vs model -2.6 J
+  short     append/hit rep=2 turn=- prompt=7552 332.4 W  measured 43.0 J vs model -1.1 J
+  short     append/hit rep=2 turn=- prompt=8846 100.0 W  measured 13.6 J vs model 0.4 J
+  short     append/hit rep=2 turn=- prompt=10142 212.5 W  measured 30.4 J vs model 2.2 J
+  short     append/hit rep=2 turn=- prompt=33842 135.9 W  measured 29.4 J vs model 19.2 J
+  short     append/hit rep=2 turn=- prompt=35138 222.2 W  measured 52.1 J vs model 31.1 J
+  short     append/hit rep=2 turn=- prompt=36434 411.9 W  measured 95.3 J vs model 32.6 J
+  short     append/hit rep=2 turn=- prompt=37728 417.6 W  measured 89.0 J vs model 34.1 J
+  short     append/hit rep=2 turn=- prompt=39023 285.6 W  measured 64.5 J vs model 35.5 J
+  short     append/hit rep=2 turn=- prompt=40319 398.5 W  measured 97.1 J vs model 37.0 J
+  short     append/hit rep=2 turn=- prompt=41615 359.9 W  measured 93.7 J vs model 39.3 J
+  short     append/hit rep=2 turn=- prompt=42910 335.7 W  measured 76.6 J vs model 40.8 J
+  short     append/miss rep=2 turn=- prompt=16421 617.9 W  measured 294.2 J vs model 284.7 J
+  short     append/hit rep=2 turn=- prompt=17457 259.4 W  measured 41.2 J vs model 3.8 J
+  short     append/hit rep=2 turn=- prompt=18753 294.3 W  measured 50.8 J vs model 12.0 J
+  short     append/hit rep=2 turn=- prompt=20049 282.8 W  measured 50.2 J vs model 13.5 J
+  short     append/hit rep=2 turn=- prompt=21344 184.0 W  measured 33.7 J vs model 15.0 J
+  short     append/hit rep=2 turn=- prompt=22639 112.5 W  measured 16.4 J vs model 16.5 J
+  short     append/hit rep=2 turn=- prompt=23935 165.5 W  measured 28.6 J vs model 18.0 J
+  short     append/hit rep=2 turn=- prompt=25231 352.4 W  measured 61.6 J vs model 20.0 J
+  short     append/hit rep=2 turn=- prompt=26527 91.3 W  measured 13.0 J vs model 21.5 J
+  short     append/miss rep=2 turn=- prompt=4137 240.6 W  measured 28.6 J vs model 31.0 J
+  short     append/hit rep=2 turn=- prompt=5173 110.2 W  measured 12.5 J vs model -7.6 J
+  short     append/hit rep=2 turn=- prompt=6468 104.7 W  measured 12.6 J vs model -2.3 J
+  short     append/hit rep=2 turn=- prompt=7763 263.1 W  measured 35.2 J vs model -0.8 J
+  short     append/hit rep=2 turn=- prompt=9058 97.8 W  measured 13.6 J vs model 0.7 J
+  short     append/hit rep=2 turn=- prompt=10352 106.2 W  measured 15.2 J vs model 2.2 J
+  short     append/hit rep=2 turn=- prompt=11647 105.1 W  measured 15.4 J vs model 3.7 J
+  short     append/hit rep=2 turn=- prompt=12943 80.1 W  measured 12.7 J vs model 5.5 J
+  short     append/hit rep=2 turn=- prompt=14239 319.3 W  measured 50.2 J vs model 7.1 J
+  short     agent/cached rep=0 turn=1 prompt=18756 361.3 W  measured 48.7 J vs model 12.1 J
+  short     agent/cached rep=0 turn=2 prompt=20052 278.2 W  measured 49.0 J vs model 13.6 J
+  short     agent/cached rep=0 turn=3 prompt=21346 296.4 W  measured 49.8 J vs model 15.0 J
+  short     agent/cached rep=0 turn=4 prompt=22642 129.9 W  measured 24.9 J vs model 16.6 J
+  short     agent/cached rep=0 turn=5 prompt=23938 252.3 W  measured 48.2 J vs model 18.1 J
+  short     agent/cached rep=0 turn=6 prompt=25234 226.7 W  measured 40.3 J vs model 19.6 J
+  short     agent/cached rep=0 turn=7 prompt=26529 354.0 W  measured 61.9 J vs model 21.1 J
+  short     agent/cached rep=0 turn=8 prompt=27825 384.1 W  measured 74.0 J vs model 22.6 J
+  short     agent/cached rep=0 turn=9 prompt=29121 119.9 W  measured 22.3 J vs model 24.1 J
+  short     agent/cached rep=0 turn=10 prompt=30417 304.6 W  measured 65.5 J vs model 25.6 J
+  short     agent/cached rep=0 turn=11 prompt=31712 237.2 W  measured 52.2 J vs model 27.1 J
+  short     agent/cached rep=0 turn=12 prompt=33007 297.7 W  measured 61.8 J vs model 28.5 J
+  short     agent/cached rep=0 turn=13 prompt=34302 287.3 W  measured 66.7 J vs model 30.6 J
+  short     agent/cached rep=0 turn=14 prompt=35598 394.1 W  measured 78.2 J vs model 32.2 J
+  short     agent/cached rep=0 turn=15 prompt=36894 239.9 W  measured 59.2 J vs model 33.7 J
+  short     agent/cached rep=0 turn=16 prompt=38189 278.2 W  measured 64.3 J vs model 35.2 J
+  short     agent/cached rep=0 turn=17 prompt=39484 329.1 W  measured 78.4 J vs model 36.6 J
+  short     agent/cached rep=0 turn=18 prompt=40778 403.1 W  measured 102.4 J vs model 37.3 J
+  short     agent/cached rep=0 turn=19 prompt=42074 178.2 W  measured 38.8 J vs model 39.6 J
+  short     agent/cached rep=0 turn=20 prompt=43370 405.8 W  measured 106.2 J vs model 41.1 J
+  short     agent/cached rep=0 turn=21 prompt=44666 328.5 W  measured 78.9 J vs model 42.6 J
+  short     agent/cached rep=0 turn=22 prompt=45962 314.8 W  measured 63.4 J vs model 44.1 J
+  short     agent/cached rep=0 turn=23 prompt=47257 382.1 W  measured 107.9 J vs model 45.6 J
+  short     agent/cached rep=0 turn=24 prompt=48553 409.7 W  measured 118.2 J vs model 47.1 J
+  short     agent/cached rep=0 turn=25 prompt=49849 298.8 W  measured 87.6 J vs model 48.7 J
+  short     agent/cached rep=0 turn=26 prompt=51144 357.0 W  measured 107.5 J vs model 50.1 J
+  short     agent/cached rep=0 turn=27 prompt=52440 291.7 W  measured 89.1 J vs model 51.6 J
+  short     agent/cached rep=0 turn=28 prompt=53735 229.1 W  measured 56.8 J vs model 53.1 J
+  short     agent/cached rep=0 turn=29 prompt=55030 280.3 W  measured 86.8 J vs model 54.5 J
+  short     agent/cached rep=0 turn=30 prompt=56326 368.0 W  measured 111.0 J vs model 56.1 J
+  short     agent/cached rep=0 turn=31 prompt=57621 343.5 W  measured 107.5 J vs model 57.5 J
+  short     agent/cached rep=0 turn=32 prompt=58916 329.6 W  measured 111.9 J vs model 59.0 J
+  short     agent/cached rep=0 turn=33 prompt=60212 337.7 W  measured 113.9 J vs model 60.5 J
+  short     agent/cached rep=0 turn=34 prompt=61507 449.1 W  measured 149.8 J vs model 61.9 J
+  short     agent/cached rep=0 turn=35 prompt=62803 331.0 W  measured 99.5 J vs model 63.4 J
+  short     agent/cached rep=0 turn=36 prompt=64098 309.7 W  measured 92.5 J vs model 64.9 J
+  short     agent/cached rep=0 turn=37 prompt=65394 315.2 W  measured 107.7 J vs model 66.4 J
+  short     agent/cached rep=0 turn=38 prompt=66690 296.4 W  measured 98.7 J vs model 67.9 J
+  short     agent/cached rep=0 turn=39 prompt=67985 358.6 W  measured 127.7 J vs model 69.3 J
+  short     agent/cached rep=0 turn=40 prompt=69281 409.3 W  measured 153.3 J vs model 70.8 J
+
+fit on 49 calls: E_prefill = -23.90 J + 11.423 J per 1k new tokens + 0.8979 J per million attention pairs
+fit error: median 1.1%, max 6.3%
+cost of reading one more token at context position p (mJ):
+  p=      0:   11.42
+  p=  4,096:   15.10
+  p= 16,384:   26.13
+  p= 65,536:   70.27
+  p=131,072:  129.11   (extrapolated beyond measured range)
+
+agent session prefill energy, model-based (removes throttling), median over reps:
+  cached: measured  3579.4 J   model  1977.7 J
+  bust  : measured 49878.2 J   model 49795.7 J
+  cached / bust = 0.040 (model)
+
+whole-session windows (active energy, idle subtracted; includes gaps and decode):
+  bust   rep=0:  58403.0 J over 184 s, 1,574,233 new prompt tokens
+  cached rep=0:  21542.1 J over 128 s, 69,509 new prompt tokens
+
+GPU at call start: 37-52 C, SM clock 1980-1980 MHz, 0 of 202 readings with a throttle reason set
+
+figure: results/gpu_tp1_20261031_1846.diagnostics.png
+Copy results/ back to your Mac (it holds the .jsonl, .meta.json, .summary.md and vLLM log).
+TP1_EXIT=0

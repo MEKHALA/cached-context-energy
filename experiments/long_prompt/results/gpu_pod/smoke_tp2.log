@@ -1,0 +1,156 @@
+Run: smoke  model Qwen/Qwen3-0.6B  GPUs 2  context limit 20000  repeats 1
+== 1. GPU power check (expect real watts and a ~700 W limit on H100 SXM)
+name, power.draw [W], power.limit [W], memory.total [MiB]
+NVIDIA H100 80GB HBM3, 72.35 W, 700.00 W, 81559 MiB
+NVIDIA H100 80GB HBM3, 68.82 W, 700.00 W, 81559 MiB
+== 2. Python environment
+Checked 4 packages in 924ms
+energy counter mJ: 318709224037
+== 3. Start vLLM (logs in results/vllm_20261031_0446.log)
+vLLM KV cache capacity: 1307872 tokens
+== 4. Experiment -> results/smoke_tp2_20261031_0446.jsonl
+warming up ...
+measuring idle power for 10 s ...
+idle W: {'gpu0': 123.3, 'gpu1': 117.2}
+KV cache capacity: 1307872 tokens
+energy counter updates every 0.09998106956481934 s
+sweep  fresh  rep=0 pos=     - step=  - prompt=   1071 cached=0/0 ttft=0.075s prefill=24.45J out=256
+sweep  fresh  rep=0 pos=     - step=  - prompt=   4143 cached=0/0 ttft=0.055s prefill=27.37J out=256
+append miss   rep=0 pos=  4096 step= -1 prompt=   4135 cached=0/0 ttft=0.049s prefill=16.70J out=256
+append hit    rep=0 pos=  4096 step=  0 prompt=   5171 cached=4128/4135 ttft=0.054s prefill=4.89J out=256
+append hit    rep=0 pos=  4096 step=  1 prompt=   6466 cached=5168/5171 ttft=0.059s prefill=23.54J out=256
+append hit    rep=0 pos=  4096 step=  2 prompt=   7761 cached=6464/6466 ttft=0.054s prefill=2.94J out=256
+append_window hit rep=0 pos=4096 N=1: 3 calls, 3.4 s, active energy 370.4 J
+append miss   rep=0 pos=     0 step= -1 prompt=     38 cached=0/0 ttft=0.020s prefill=0.00J out=256
+append hit    rep=0 pos=     0 step=  0 prompt=   1074 cached=32/38 ttft=0.034s prefill=10.46J out=256
+append hit    rep=0 pos=     0 step=  1 prompt=   2369 cached=1072/1074 ttft=0.037s prefill=16.22J out=256
+append hit    rep=0 pos=     0 step=  2 prompt=   3664 cached=2368/2369 ttft=0.049s prefill=0.00J out=256
+append_window hit rep=0 pos=0 N=1: 3 calls, 3.4 s, active energy 297.8 J
+conc   miss   rep=0 pos=     0 step= -1 prompt=     38 cached=0/0 ttft=0.021s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     37 cached=0/0 ttft=0.027s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     40 cached=0/0 ttft=0.034s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     39 cached=0/0 ttft=0.033s prefill=nanJ out=256
+conc_window miss rep=0 pos=0 N=4: 4 calls, 0.8 s, active energy 89.7 J
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1074 cached=32/38 ttft=0.038s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1073 cached=32/37 ttft=0.061s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1074 cached=32/39 ttft=0.059s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1076 cached=32/40 ttft=0.060s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2370 cached=1072/1074 ttft=0.036s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2369 cached=1072/1073 ttft=0.055s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2372 cached=1072/1076 ttft=0.054s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2370 cached=1072/1074 ttft=0.054s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3664 cached=2368/2370 ttft=0.040s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3663 cached=2368/2369 ttft=0.061s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3667 cached=2368/2372 ttft=0.061s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3666 cached=2368/2370 ttft=0.060s prefill=nanJ out=256
+conc_window hit rep=0 pos=0 N=4: 12 calls, 1.9 s, active energy 479.5 J
+conc   miss   rep=0 pos=  4096 step= -1 prompt=   4133 cached=0/0 ttft=0.046s prefill=nanJ out=256
+conc   miss   rep=0 pos=  4096 step= -1 prompt=   4136 cached=0/0 ttft=0.072s prefill=nanJ out=256
+conc   miss   rep=0 pos=  4096 step= -1 prompt=   4135 cached=0/0 ttft=0.087s prefill=nanJ out=256
+conc   miss   rep=0 pos=  4096 step= -1 prompt=   4135 cached=0/0 ttft=0.086s prefill=nanJ out=256
+conc_window miss rep=0 pos=4096 N=4: 4 calls, 0.9 s, active energy 226.0 J
+conc   hit    rep=0 pos=  4096 step=  0 prompt=   5168 cached=4128/4133 ttft=0.054s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  0 prompt=   5172 cached=4128/4136 ttft=0.080s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  0 prompt=   5171 cached=4128/4135 ttft=0.079s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  0 prompt=   5170 cached=4128/4135 ttft=0.078s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  1 prompt=   6464 cached=5168/5168 ttft=0.047s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  1 prompt=   6468 cached=5168/5172 ttft=0.073s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  1 prompt=   6465 cached=5168/5171 ttft=0.073s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  1 prompt=   6464 cached=5168/5170 ttft=0.088s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  2 prompt=   7759 cached=6464/6464 ttft=0.055s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  2 prompt=   7764 cached=6464/6468 ttft=0.071s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  2 prompt=   7760 cached=6464/6465 ttft=0.095s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  2 prompt=   7759 cached=6464/6464 ttft=0.093s prefill=nanJ out=256
+conc_window hit rep=0 pos=4096 N=4: 12 calls, 2.1 s, active energy 792.6 J
+agent  cached rep=0 pos=     - step=  0 prompt=   3126 cached=0/0 ttft=0.043s prefill=20.91J out=256
+agent  cached rep=0 pos=     - step=  1 prompt=   4422 cached=3120/3126 ttft=0.045s prefill=0.00J out=256
+agent  cached rep=0 pos=     - step=  2 prompt=   5718 cached=4416/4422 ttft=0.051s prefill=14.69J out=256
+agent  cached rep=0 pos=     - step=  3 prompt=   7013 cached=5712/5718 ttft=0.053s prefill=20.91J out=256
+session cached rep=0 pos=- N=1: 4 calls, 4.5 s, active energy 492.7 J
+agent  bust   rep=0 pos=     - step=  0 prompt=   3125 cached=0/0 ttft=0.043s prefill=0.00J out=256
+session bust rep=0 pos=- N=1: 1 calls, 1.1 s, active energy 99.8 J
+== 5. Summary
+# Long-prompt results: `results/smoke_tp2_20261031_0446.jsonl`
+
+## 1. Fresh prompts by length (medians)
+
+| target | n | prompt tok | TTFT s | k tok/s | prefill J | J per 1k prompt tok | active J per 1k | decode J per out tok |
+|---|---|---|---|---|---|---|---|---|
+| 1,024 | 1 | 1,071 | 0.075 | 14.3 | 24.45 | 22.828 | 5.963 | 1.017 |
+| 4,096 | 1 | 4,143 | 0.055 | 74.7 | 27.37 | 6.607 | 3.387 | 0.852 |
+
+## A. Cache hit vs miss at fixed context positions (medians, active energy)
+
+Miss: one call reading the context fresh. Hit: a call adding ~1k new tokens on top of the cached context (per-call value from the continuous window over the hits). Units: J.
+
+**Cache-read factor** = (hit call at C - hit call at C=0) / (fresh read of C). It is the extra energy that C tokens of cached context add to a call, as a fraction of reading them fresh. Agent footprint estimates assume 0.10, from API prices. The prefill-only column ignores the context's effect on writing the reply.
+
+| position C | miss prompt tok | miss prefill | miss call | hit cached tok | hit new tok | hit prefill | hit call | hit / miss call | cache-read factor | factor, prefill only |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 38 | -4.75 | 63.34 | 1,072 | 1,296 | 2.26 | 99.27 | 1.567 | - | - |
+| 4,096 | 4,135 | 4.96 | 111 | 5,168 | 1,297 | -8.10 | 123 | 1.114 | 4.881 | -2.090 |
+
+## B. Simultaneous sessions (medians, active energy per call, J)
+
+N sessions share the GPU. Per-call energy is a phase window's energy divided by its calls. Symmetric cache-read factor = (hit(C) - hit(0)) / (miss(C) - miss(0)) at the same N. Positions that would overflow the GPU's cache memory at that N were skipped. 'hits served from cache' is the share of hit calls with most of the prompt cached; below 100% means sessions evicted each other's caches.
+
+| sessions N | position C | miss per call | hit per call | hit / miss | hit TTFT s | hits served from cache | cache-read factor (symmetric) |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | 63.34 | 99.27 | 1.567 | 0.037 | - | - |
+| 1 | 4,096 | 111 | 123 | 1.114 | 0.054 | 100% | 0.510 |
+| 4 | 0 | 22.44 | 39.96 | 1.781 | 0.057 | - | - |
+| 4 | 4,096 | 56.51 | 66.05 | 1.169 | 0.076 | 100% | 0.766 |
+
+## 2. Agent turns: prefill, cached vs cache-busted (medians)
+
+Ratio is cached / busted prefill energy (or TTFT when no energy was measured). Busted sessions stop at --bust-max, so later turns have no busted value.
+
+| turn | prompt tok | cached tok | TTFT cached | TTFT busted | prefill J cached | prefill J busted | ratio |
+|---|---|---|---|---|---|---|---|
+| 0 | 3,126 | 0 | 0.043 | 0.043 | 20.91 | 0.00 | 1.006 |
+| 1 | 4,422 | 3,120 | 0.045 | - | 0.00 | - | - |
+| 2 | 5,718 | 4,416 | 0.051 | - | 14.69 | - | - |
+| 3 | 7,013 | 5,712 | 0.053 | - | 20.91 | - | - |
+
+## 3. Whole agent session (medians over repeats)
+
+| condition | sessions | max context | prompt tok (sum over calls) | time s | prefill J | decode J | total J | J per output tok |
+|---|---|---|---|---|---|---|---|---|
+| cached | 1 | 7,013 | 20,279 | 2.1 | 56.52 | 864 | 920 | 0.899 |
+| bust | 1 | 3,125 | 3,125 | 0.5 | 0.00 | 212 | 212 | 0.826 |
+
+## 4. Whole-session window (one continuous measurement, idle subtracted)
+
+Robust when single calls are shorter than the energy counter's update interval.
+
+| condition | sessions | window s | new prompt tok | active J |
+|---|---|---|---|---|
+| cached | 1 | 4.5 | 7,031 | 493 |
+| bust | 1 | 1.1 | 3,125 | 99.79 |
+
+cache check:
+  server-reported cached tokens match the expected count (within 10%) on 8 of 8 calls; median ratio 0.999
+  timing: 2 of 5 hits with 75%+ of the prompt cached started in under 60% of the time a fresh read of that length takes; 3 look like cache misses (e.g. prompt 5,171 tokens, 0.05 s)
+only 0 of 15 calls read their prompt for 0.5 s or more; too few to fit the prefill cost model, so the fit and figure are skipped (expected for the tiny smoke-test model)
+== 6. Smoke-test checklist
+[PASS] GPU power readings                  2 x NVIDIA H100 80GB HBM3, limit 700.0 W
+[PASS] energy counter update rate          every 0.09998106956481934 s
+[PASS] idle power                          gpu0 123 W, gpu1 117 W
+[PASS] mode 'sweep' produced rows          2 rows
+[PASS] mode 'append' produced rows         8 rows
+[PASS] mode 'append_window' produced rows  2 rows
+[PASS] mode 'conc' produced rows           32 rows
+[PASS] mode 'conc_window' produced rows    4 rows
+[PASS] mode 'agent' produced rows          5 rows
+[PASS] mode 'session' produced rows        2 rows
+[FAIL] per-call energy is positive         11 of 15 calls
+[PASS] window energy is positive           8 windows
+[PASS] server reports cached tokens        28 of 28 expected hits have a count
+[PASS] cached counts match expectation     median ratio 0.999
+[FAIL] cache hits are fast (timing)        4 of 17 hits with 75%+ cached started in under 60% of a fresh read's time
+[PASS] KV cache capacity known             1,307,872 tokens
+[PASS] GPU temperature and clock logged    30 readings
+[PASS] no throttling                       0 of 30 readings with a throttle reason; max 32 C
+
+SMOKE TEST FAILED (2 checks) - paste this output to Claude before the full run
+SMOKE2_EXIT=1

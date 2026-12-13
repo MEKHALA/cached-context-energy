@@ -1,0 +1,42 @@
+Run: smoke  model Qwen/Qwen3-0.6B  GPUs 2  context limit 20000  repeats 1
+== 1. GPU power check (expect real watts and a ~700 W limit on H100 SXM)
+name, power.draw [W], power.limit [W], memory.total [MiB]
+NVIDIA H100 80GB HBM3, 72.67 W, 700.00 W, 81559 MiB
+NVIDIA H100 80GB HBM3, 68.83 W, 700.00 W, 81559 MiB
+== 2. Python environment
+Checked 3 packages in 1.14s
+energy counter mJ: 318679250908
+== 3. Start vLLM (logs in results/vllm_20261031_0440.log)
+vLLM died; tail of log:
+    async_llm = AsyncLLM.from_vllm_config(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 255, in from_vllm_config
+    return cls(
+           ^^^^
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 184, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 167, in make_async_mp_client
+    return AsyncMPClient(
+           ^^^^^^^^^^^^^^
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 1120, in __init__
+    super().__init__(
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 682, in __init__
+    with launch_core_engines(
+  File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1351, in launch_core_engines
+    wait_for_engine_startup(
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1431, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 2 leaked shared_memory objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+SMOKE2_EXIT=1
+SKIPPED_PILOT

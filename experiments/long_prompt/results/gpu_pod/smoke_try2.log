@@ -1,0 +1,146 @@
+Run: smoke  model Qwen/Qwen3-0.6B  GPUs 1  context limit 20000  repeats 1
+== 1. GPU power check (expect real watts and a ~700 W limit on H100 SXM)
+name, power.draw [W], power.limit [W], memory.total [MiB]
+NVIDIA H100 80GB HBM3, 72.58 W, 700.00 W, 81559 MiB
+NVIDIA H100 80GB HBM3, 68.86 W, 700.00 W, 81559 MiB
+== 2. Python environment
+Checked 3 packages in 1.10s
+energy counter mJ: 318555651108
+== 3. Start vLLM (logs in results/vllm_20261031_0415.log)
+vLLM KV cache capacity: 654528 tokens
+== 4. Experiment -> results/smoke_tp1_20261031_0415.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+warming up ...
+measuring idle power for 10 s ...
+idle W: {'gpu0': 123.8}
+KV cache capacity: 654528 tokens
+energy counter updates every 0.0999305248260498 s
+sweep  fresh  rep=0 pos=     - step=  - prompt=   1070 cached=0/0 ttft=0.051s prefill=7.61J out=256
+sweep  fresh  rep=0 pos=     - step=  - prompt=   4145 cached=0/0 ttft=0.062s prefill=12.32J out=256
+append miss   rep=0 pos=  4096 step= -1 prompt=   4134 cached=0/0 ttft=0.048s prefill=6.67J out=256
+append hit    rep=0 pos=  4096 step=  0 prompt=   5170 cached=4128/4134 ttft=0.063s prefill=12.29J out=256
+append hit    rep=0 pos=  4096 step=  1 prompt=   6465 cached=5168/5170 ttft=0.066s prefill=12.28J out=256
+append hit    rep=0 pos=  4096 step=  2 prompt=   7760 cached=6464/6465 ttft=0.053s prefill=12.34J out=256
+append_window hit rep=0 pos=4096 N=1: 3 calls, 3.6 s, active energy 252.4 J
+append miss   rep=0 pos=     0 step= -1 prompt=     39 cached=0/0 ttft=0.023s prefill=1.66J out=256
+append hit    rep=0 pos=     0 step=  0 prompt=   1075 cached=32/39 ttft=0.031s prefill=0.00J out=256
+append hit    rep=0 pos=     0 step=  1 prompt=   2370 cached=1072/1075 ttft=0.033s prefill=12.30J out=256
+append hit    rep=0 pos=     0 step=  2 prompt=   3665 cached=2368/2370 ttft=0.037s prefill=0.00J out=256
+append_window hit rep=0 pos=0 N=1: 3 calls, 3.2 s, active energy 173.5 J
+conc   miss   rep=0 pos=     0 step= -1 prompt=     36 cached=0/0 ttft=0.029s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     36 cached=0/0 ttft=0.030s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     36 cached=0/0 ttft=0.029s prefill=nanJ out=256
+conc   miss   rep=0 pos=     0 step= -1 prompt=     38 cached=0/0 ttft=0.028s prefill=nanJ out=256
+conc_window miss rep=0 pos=0 N=4: 4 calls, 0.8 s, active energy 50.0 J
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1072 cached=32/36 ttft=0.048s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1072 cached=32/36 ttft=0.048s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1072 cached=32/36 ttft=0.047s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  0 prompt=   1073 cached=32/38 ttft=0.046s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2368 cached=1072/1072 ttft=0.044s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2368 cached=1072/1072 ttft=0.046s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2368 cached=1072/1072 ttft=0.046s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  1 prompt=   2369 cached=1072/1073 ttft=0.046s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3662 cached=2368/2368 ttft=0.051s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3662 cached=2368/2368 ttft=0.054s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3663 cached=2368/2368 ttft=0.054s prefill=nanJ out=256
+conc   hit    rep=0 pos=     0 step=  2 prompt=   3665 cached=2368/2369 ttft=0.053s prefill=nanJ out=256
+conc_window hit rep=0 pos=0 N=4: 12 calls, 1.9 s, active energy 333.6 J
+conc   miss   rep=0 pos=  4096 step= -1 prompt=   4132 cached=0/0 ttft=0.057s prefill=nanJ out=256
+conc   miss   rep=0 pos=  4096 step= -1 prompt=   4135 cached=0/0 ttft=0.069s prefill=nanJ out=256
+conc   miss   rep=0 pos=  4096 step= -1 prompt=   4131 cached=0/0 ttft=0.084s prefill=nanJ out=256
+conc   miss   rep=0 pos=  4096 step= -1 prompt=   4137 cached=0/0 ttft=0.083s prefill=nanJ out=256
+conc_window miss rep=0 pos=4096 N=4: 4 calls, 0.9 s, active energy 174.6 J
+conc   hit    rep=0 pos=  4096 step=  0 prompt=   5167 cached=4128/4132 ttft=0.064s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  0 prompt=   5171 cached=4128/4135 ttft=0.075s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  0 prompt=   5167 cached=4128/4131 ttft=0.074s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  0 prompt=   5172 cached=4128/4137 ttft=0.076s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  1 prompt=   6463 cached=5152/5167 ttft=0.069s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  1 prompt=   6467 cached=5168/5171 ttft=0.079s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  1 prompt=   6461 cached=5152/5167 ttft=0.078s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  1 prompt=   6466 cached=5168/5172 ttft=0.080s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  2 prompt=   7758 cached=6448/6463 ttft=0.067s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  2 prompt=   7763 cached=6464/6467 ttft=0.080s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  2 prompt=   7756 cached=6448/6461 ttft=0.089s prefill=nanJ out=256
+conc   hit    rep=0 pos=  4096 step=  2 prompt=   7761 cached=6464/6466 ttft=0.092s prefill=nanJ out=256
+conc_window hit rep=0 pos=4096 N=4: 12 calls, 2.5 s, active energy 607.7 J
+agent  cached rep=0 pos=     - step=  0 prompt=   3124 cached=0/0 ttft=0.039s prefill=0.00J out=256
+agent  cached rep=0 pos=     - step=  1 prompt=   4420 cached=3120/3124 ttft=0.040s prefill=12.34J out=256
+agent  cached rep=0 pos=     - step=  2 prompt=   5716 cached=4416/4420 ttft=0.045s prefill=12.51J out=256
+agent  cached rep=0 pos=     - step=  3 prompt=   7011 cached=5712/5716 ttft=0.051s prefill=12.53J out=256
+session cached rep=0 pos=- N=1: 4 calls, 4.4 s, active energy 315.7 J
+agent  bust   rep=0 pos=     - step=  0 prompt=   3122 cached=0/0 ttft=0.036s prefill=10.85J out=256
+session bust rep=0 pos=- N=1: 1 calls, 1.1 s, active energy 73.2 J
+== 5. Summary
+# Long-prompt results: `results/smoke_tp1_20261031_0415.jsonl`
+
+## 1. Fresh prompts by length (medians)
+
+| target | n | prompt tok | TTFT s | k tok/s | prefill J | J per 1k prompt tok | active J per 1k | decode J per out tok |
+|---|---|---|---|---|---|---|---|---|
+| 1,024 | 1 | 1,070 | 0.051 | 20.8 | 7.61 | 7.108 | 1.162 | 0.465 |
+| 4,096 | 1 | 4,145 | 0.062 | 67.3 | 12.32 | 2.971 | 1.134 | 0.553 |
+
+## A. Cache hit vs miss at fixed context positions (medians, active energy)
+
+Miss: one call reading the context fresh. Hit: a call adding ~1k new tokens on top of the cached context (per-call value from the continuous window over the hits). Units: J.
+
+**Cache-read factor** = (hit call at C - hit call at C=0) / (fresh read of C). It is the extra energy that C tokens of cached context add to a call, as a fraction of reading them fresh. Agent footprint estimates assume 0.10, from API prices. The prefill-only column ignores the context's effect on writing the reply.
+
+| position C | miss prompt tok | miss prefill | miss call | hit cached tok | hit new tok | hit prefill | hit call | hit / miss call | cache-read factor | factor, prefill only |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 39 | -1.14 | 36.64 | 1,072 | 1,297 | -3.83 | 57.82 | 1.578 | - | - |
+| 4,096 | 4,134 | 0.68 | 67.67 | 5,168 | 1,296 | 4.54 | 84.15 | 1.244 | 38.726 | 12.319 |
+
+## B. Simultaneous sessions (medians, active energy per call, J)
+
+N sessions share the GPU. Per-call energy is a phase window's energy divided by its calls. Symmetric cache-read factor = (hit(C) - hit(0)) / (miss(C) - miss(0)) at the same N. Positions that would overflow the GPU's cache memory at that N were skipped. 'hits served from cache' is the share of hit calls with most of the prompt cached; below 100% means sessions evicted each other's caches.
+
+| sessions N | position C | miss per call | hit per call | hit / miss | hit TTFT s | hits served from cache | cache-read factor (symmetric) |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | 36.64 | 57.82 | 1.578 | 0.033 | - | - |
+| 1 | 4,096 | 67.67 | 84.15 | 1.244 | 0.063 | 100% | 0.849 |
+| 4 | 0 | 12.51 | 27.80 | 2.223 | 0.048 | - | - |
+| 4 | 4,096 | 43.65 | 50.64 | 1.160 | 0.077 | 100% | 0.733 |
+
+## 2. Agent turns: prefill, cached vs cache-busted (medians)
+
+Ratio is cached / busted prefill energy (or TTFT when no energy was measured). Busted sessions stop at --bust-max, so later turns have no busted value.
+
+| turn | prompt tok | cached tok | TTFT cached | TTFT busted | prefill J cached | prefill J busted | ratio |
+|---|---|---|---|---|---|---|---|
+| 0 | 3,123 | 0 | 0.039 | 0.036 | 0.00 | 10.85 | 1.084 |
+| 1 | 4,420 | 3,120 | 0.040 | - | 12.34 | - | - |
+| 2 | 5,716 | 4,416 | 0.045 | - | 12.51 | - | - |
+| 3 | 7,011 | 5,712 | 0.051 | - | 12.53 | - | - |
+
+## 3. Whole agent session (medians over repeats)
+
+| condition | sessions | max context | prompt tok (sum over calls) | time s | prefill J | decode J | total J | J per output tok |
+|---|---|---|---|---|---|---|---|---|
+| cached | 1 | 7,011 | 20,271 | 1.9 | 37.37 | 457 | 495 | 0.483 |
+| bust | 1 | 3,122 | 3,122 | 0.5 | 10.85 | 109 | 119 | 0.467 |
+
+## 4. Whole-session window (one continuous measurement, idle subtracted)
+
+Robust when single calls are shorter than the energy counter's update interval.
+
+| condition | sessions | window s | new prompt tok | active J |
+|---|---|---|---|---|
+| cached | 1 | 4.4 | 7,023 | 316 |
+| bust | 1 | 1.1 | 3,122 | 73.22 |
+
+cache check:
+  server-reported cached tokens match the expected count (within 10%) on 8 of 8 calls; median ratio 0.999
+  timing: 3 of 5 hits with 75%+ of the prompt cached started in under 60% of the time a fresh read of that length takes; 2 look like cache misses (e.g. prompt 5,170 tokens, 0.06 s)
+Traceback (most recent call last):
+  File "/workspace/long_prompt/diagnose.py", line 207, in <module>
+    main(sys.argv[1])
+  File "/workspace/long_prompt/diagnose.py", line 83, in main
+    coef, *_ = np.linalg.lstsq(X(good), np.array([r["E"] for r in good]), rcond=None)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 2544, in lstsq
+    _assert_2d(a, b)
+  File "/workspace/long_prompt/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 247, in _assert_2d
+    raise LinAlgError('%d-dimensional array given. Array must be '
+numpy.linalg.LinAlgError: 1-dimensional array given. Array must be two-dimensional
+SMOKE_DONE_EXIT=1

@@ -1,0 +1,6 @@
+numpy
+matplotlib
+# for the measurements only:
+# nvidia-ml-py   (provides pynvml)
+# transformers   (tokenizer for building prompts)
+# vllm           (the server under test)
