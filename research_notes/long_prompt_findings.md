@@ -151,7 +151,7 @@ high 7.8 L/kWh. GPU energy only, so a lower bound for the whole server.
 | one call, 240k history | 32 mL | 2.2 mL |
 | cached agent session to 261k | - | about 270 mL |
 
-About 85% of the water is off-site, at power stations, so the local grid matters most.
+About 87% of the water is off-site, at power stations, so the local grid matters most.
 Several factors are only from secondary sources (marked `[S]` in `water.py`); verify them before citing.
 
 ## Follow-up, 8 Nov: GPU sharing with an FP8 cache, and a reproducibility check

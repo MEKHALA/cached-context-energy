@@ -121,7 +121,7 @@ attention with state-space layers~\cite{ma2026irminsul}. PrefixBench-H100 report
 with an 8k shared prefix on one H100~\cite{shewale2026prefixbench}.
 
 The closest work at long history is Librarian, which fitted per-token energy coefficients for uncached input, cached
-input and output to traces of coding agents on A100 and B200 GPUs, with inputs above 96k tokens~\cite{cho2026librarian}.
+input and output to traces of coding agents on A100 and B200 GPUs, with inputs reaching more than 96k tokens~\cite{cho2026librarian}.
 Its coefficients put a cached token at about 4.5--8\% of an uncached one; this ratio is our arithmetic on their published
 numbers. Their model is linear in token counts, so it assumes that an output token costs the same at any history length.
 Krupp et al.\ measured that it does not: on H100 and H200 GPUs, with histories up to 200k tokens, decode energy per
@@ -270,7 +270,7 @@ A roughly fixed energy per cached token on every call is the second expectation 
 
 \paragraph{Writing replies dominates a long cached session.} One cached session that grew to 261k tokens over 188 steps used
 227\,kJ (63\,Wh) of active GPU energy, measured as one continuous window. Summed over its calls, decode accounted for about
-80\% of it.
+80\% of the session's energy (raw energy per call, including idle).
 
 \subsection{Does the 10\% assumption describe that cost?}
 \label{sec:ten}
@@ -338,10 +338,11 @@ it should be scaled by the number of output tokens rather than charged to input.
 share of fresh input, as current ones do~\cite{hausfather2026agentic}, put this cost in the wrong place, and their error
 changes sign with history length.
 
-Water use follows energy. We did not measure it, but with the conversion factors of Li et al.~\cite{li2023thirsty} at US
-averages (4.2\,L per kWh, counting both cooling water and the water used to generate the electricity), a cached call with
+Water use follows energy. We did not measure it, but with the US factors of Li et al.~\cite{li2023thirsty} (4.2\,L per kWh,
+counting both cooling water and the water used to generate the electricity; the cooling factors are averages that Microsoft
+reported for its own data centres), a cached call with
 128k tokens of history corresponds to an estimated 1.4\,mL of water against 10.6\,mL without the cache, and the 261k-token
-session to about 270\,mL. About 85\% of this estimate is water used by power plants rather than by the data centre.
+session to about 270\,mL. About 87\% of this estimate is water used by power plants rather than by the data centre.
 
 \section{Limitations}
 
